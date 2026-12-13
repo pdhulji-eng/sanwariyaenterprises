@@ -91,6 +91,26 @@ export default function App() {
   }, [lang]);
 
   useEffect(() => {
+    const handleStorage = (e: StorageEvent) => {
+      if (e.key === 'sanwariya_bus_bookings' && e.newValue) {
+        try {
+          setBookings(JSON.parse(e.newValue) as BusBooking[]);
+        } catch {
+          // Ignore malformed storage data
+        }
+      } else if (e.key === 'sanwariya_customers' && e.newValue) {
+        try {
+          setCustomers(JSON.parse(e.newValue) as CustomerEntry[]);
+        } catch {
+          // Ignore malformed storage data
+        }
+      }
+    };
+    window.addEventListener('storage', handleStorage);
+    return () => window.removeEventListener('storage', handleStorage);
+  }, []);
+
+  useEffect(() => {
     if (!toastMsg) return;
     const timer = window.setTimeout(() => setToastMsg(null), 2800);
     return () => window.clearTimeout(timer);

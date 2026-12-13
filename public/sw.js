@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sanwariya-enterprises-v1';
+const CACHE_NAME = 'sanwariya-enterprises-v3';
 const APP_SHELL_ASSETS = [
   '/',
   '/index.html',
@@ -44,9 +44,18 @@ self.addEventListener('fetch', (event) => {
   }
 
   const url = new URL(request.url);
-
-  // Skip cross-origin requests except Google Fonts and product imagery
   const isSameOrigin = url.origin === self.location.origin;
+
+  // Never intercept Vite dev source modules or HMR endpoints
+  if (
+    isSameOrigin &&
+    (url.pathname.startsWith('/src/') ||
+      url.pathname.startsWith('/@') ||
+      url.pathname.startsWith('/node_modules/'))
+  ) {
+    return;
+  }
+
   const isCacheableRemote =
     url.hostname.includes('fonts.googleapis.com') ||
     url.hostname.includes('fonts.gstatic.com') ||
@@ -61,8 +70,10 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          const clone = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
+          if (response && response.ok) {
+            const clone = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
+          }
           return response;
         })
         .catch(() => caches.match('/index.html'))
@@ -70,12 +81,39 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Static assets & fonts: stale-while-revalidate
+  // App code (JS/CSS/manifest): network-first so updates always appear immediately
+  const isCodeOrManifest =
+    isSameOrigin &&
+    (request.destination === 'script' ||
+      request.destination === 'style' ||
+      url.pathname.endsWith('.js') ||
+      url.pathname.endsWith('.css') ||
+      url.pathname.endsWith('.json'));
+
+  if (isCodeOrManifest) {
+    event.respondWith(
+      fetch(request)
+        .then((networkResponse) => {
+          if (networkResponse && networkResponse.ok) {
+            const clone = networkResponse.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
+          }
+          return networkResponse;
+        })
+        .catch(() => caches.match(request))
+    );
+    return;
+  }
+
+  // Static images, icons, and fonts: stale-while-revalidate
   event.respondWith(
     caches.match(request).then((cachedResponse) => {
       const fetchPromise = fetch(request)
         .then((networkResponse) => {
-          if (networkResponse && (networkResponse.ok || networkResponse.type === 'opaque')) {
+          if (
+            networkResponse &&
+            (networkResponse.ok || networkResponse.type === 'opaque')
+          ) {
             const responseClone = networkResponse.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put(request, responseClone));
           }
