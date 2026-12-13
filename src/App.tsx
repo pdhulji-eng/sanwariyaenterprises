@@ -9,6 +9,7 @@ import { ProductDetailView } from './components/ProductDetailView';
 import {
   DEFAULT_LIVE_OFFER_HI,
   INITIAL_BANK_DETAILS,
+  INITIAL_BOOKINGS,
   INITIAL_CUSTOMERS,
   INITIAL_GALLERY_PHOTOS,
   INITIAL_PRODUCTS,
@@ -17,6 +18,7 @@ import {
   AdminProductsState,
   AppView,
   BankDetails,
+  BusBooking,
   CustomerEntry,
   GalleryPhoto,
   HomeTab,
@@ -68,6 +70,10 @@ export default function App() {
 
   const [customers, setCustomers] = useState<CustomerEntry[]>(() =>
     readStorage<CustomerEntry[]>('sanwariya_customers', INITIAL_CUSTOMERS)
+  );
+
+  const [bookings, setBookings] = useState<BusBooking[]>(() =>
+    readStorage<BusBooking[]>('sanwariya_bus_bookings', INITIAL_BOOKINGS)
   );
 
   const [galleryPhotos, setGalleryPhotos] = useState<GalleryPhoto[]>(() =>
@@ -167,6 +173,54 @@ export default function App() {
     });
   };
 
+  const handleCreateBooking = (
+    entry: Omit<BusBooking, 'id' | 'createdAt'>
+  ): BusBooking => {
+    const newBooking: BusBooking = {
+      ...entry,
+      id: `booking-${Date.now()}`,
+      createdAt: new Date().toISOString(),
+    };
+    setBookings((prev) => {
+      const next = [newBooking, ...prev];
+      writeStorage('sanwariya_bus_bookings', next);
+      return next;
+    });
+    return newBooking;
+  };
+
+  const handleUpdateBookingPrice = (bookingId: string, ticketPrice: number) => {
+    setBookings((prev) => {
+      const next = prev.map((b) =>
+        b.id === bookingId ? { ...b, ticketPrice } : b
+      );
+      writeStorage('sanwariya_bus_bookings', next);
+      return next;
+    });
+  };
+
+  const handleMarkBookingPriceSent = (
+    bookingId: string,
+    ticketPrice: number
+  ) => {
+    const sentAt = new Date().toISOString();
+    setBookings((prev) => {
+      const next = prev.map((b) =>
+        b.id === bookingId ? { ...b, ticketPrice, priceSentAt: sentAt } : b
+      );
+      writeStorage('sanwariya_bus_bookings', next);
+      return next;
+    });
+  };
+
+  const handleDeleteBooking = (bookingId: string) => {
+    setBookings((prev) => {
+      const next = prev.filter((b) => b.id !== bookingId);
+      writeStorage('sanwariya_bus_bookings', next);
+      return next;
+    });
+  };
+
   const handleAddPhoto = (photo: Omit<GalleryPhoto, 'id'>) => {
     const newPhoto: GalleryPhoto = {
       ...photo,
@@ -223,6 +277,7 @@ export default function App() {
           liveOffer={liveOffer}
           products={INITIAL_PRODUCTS}
           adminProducts={adminProducts}
+          onCreateBooking={handleCreateBooking}
           onNavigate={navigateTo}
           onShowToast={setToastMsg}
         />
@@ -243,6 +298,7 @@ export default function App() {
           lang={lang}
           onToggleLang={handleToggleLang}
           onBack={() => navigateTo('home')}
+          onCreateBooking={handleCreateBooking}
           onShowToast={setToastMsg}
         />
       )}
@@ -271,6 +327,10 @@ export default function App() {
           onAddCustomer={handleAddCustomer}
           onRecordPayment={handleRecordPayment}
           onDeleteCustomer={handleDeleteCustomer}
+          bookings={bookings}
+          onUpdateBookingPrice={handleUpdateBookingPrice}
+          onMarkBookingPriceSent={handleMarkBookingPriceSent}
+          onDeleteBooking={handleDeleteBooking}
           bankDetails={bankDetails}
           onSaveBankDetails={handleSaveBankDetails}
           onShowToast={setToastMsg}

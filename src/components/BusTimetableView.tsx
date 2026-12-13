@@ -2,11 +2,14 @@ import React, { useRef, useState } from 'react';
 import {
   BUS_ROUTES,
   OWNER_PHONE,
+  SEAT_TYPE_OPTIONS,
   TRAVELS_BANNER_IMAGE,
   buildWhatsAppLink,
+  getDefaultFareForRoute,
+  getSeatTypeLabel,
   triggerExternalLink,
 } from '../data/initialData';
-import { Language } from '../types';
+import { BusBooking, Language, SeatType } from '../types';
 import { ResilientImage } from './ResilientImage';
 import { StickyBottomBar } from './StickyBottomBar';
 
@@ -14,6 +17,9 @@ interface BusTimetableViewProps {
   lang: Language;
   onToggleLang: () => void;
   onBack: () => void;
+  onCreateBooking: (
+    booking: Omit<BusBooking, 'id' | 'createdAt'>
+  ) => BusBooking;
   onShowToast: (msg: string) => void;
 }
 
@@ -23,13 +29,18 @@ export function BusTimetableView({
   lang,
   onToggleLang,
   onBack,
+  onCreateBooking,
   onShowToast,
 }: BusTimetableViewProps) {
   const [selectedCity, setSelectedCity] = useState('all');
   const [busRoute, setBusRoute] = useState(BUS_ROUTES[0].routeValue);
   const [busDate, setBusDate] = useState('2026-12-14');
   const [busSeats, setBusSeats] = useState('1');
+  const [busSeatType, setBusSeatType] = useState<SeatType>('lower');
   const [passengerName, setPassengerName] = useState('');
+  const [passengerPhone, setPassengerPhone] = useState('');
+  const [passengerAge, setPassengerAge] = useState('');
+  const [latestBooking, setLatestBooking] = useState<BusBooking | null>(null);
 
   const formSectionRef = useRef<HTMLElement>(null);
   const passengerInputRef = useRef<HTMLInputElement>(null);
@@ -49,18 +60,44 @@ export function BusTimetableView({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const name = passengerName.trim() || 'Passenger';
+    const name = passengerName.trim();
+    const phone = passengerPhone.trim();
+    const age = passengerAge.trim();
+    if (!name || !phone || !age) return;
+
+    const seatsCount = parseInt(busSeats || '1', 10) || 1;
+    const defaultPrice = getDefaultFareForRoute(busRoute) * seatsCount;
+
+    const saved = onCreateBooking({
+      route: busRoute,
+      travelDate: busDate,
+      seats: seatsCount,
+      seatType: busSeatType,
+      passengerName: name,
+      phone,
+      age,
+      ticketPrice: defaultPrice,
+    });
+
+    setLatestBooking(saved);
+    setPassengerName('');
+    setPassengerPhone('');
+    setPassengerAge('');
+
+    const seatLabel = getSeatTypeLabel(busSeatType);
     const msg =
-      `Bus Seat Booking Inquiry\n` +
+      `Bus Seat Booking Request\n` +
       `Route: ${busRoute}\n` +
       `Date: ${busDate}\n` +
-      `Seats: ${busSeats}\n` +
-      `Passenger: ${name}`;
+      `Seats: ${seatsCount} (${seatLabel})\n` +
+      `Passenger: ${name}\n` +
+      `Age: ${age}\n` +
+      `Mobile: ${phone}`;
     triggerExternalLink(buildWhatsAppLink(OWNER_PHONE, msg));
     onShowToast(
       lang === 'hi'
-        ? 'बस सीट बुकिंग WhatsApp पर खुल रही है'
-        : 'Opening bus seat booking on WhatsApp'
+        ? 'बुकिंग सेव हो गई! एडमिन जल्द टिकट किराया भेजेंगे'
+        : 'Booking saved! Admin will share your ticket price'
     );
   };
 
@@ -300,19 +337,81 @@ export function BusTimetableView({
                 </div>
               </div>
 
-              <label className="w-full flex flex-col gap-1">
+              <div className="w-full flex flex-col gap-1">
                 <span className="font-label text-xs font-semibold text-light-on-surface">
-                  Passenger Name (यात्री का नाम)
+                  {lang === 'hi' ? 'सीट का प्रकार (Seat Type)' : 'Seat Type'}
                 </span>
-                <input
-                  ref={passengerInputRef}
-                  type="text"
-                  value={passengerName}
-                  onChange={(e) => setPassengerName(e.target.value)}
-                  placeholder="यात्री का नाम लिखें / Enter full name"
-                  className="w-full px-3 py-2.5 rounded-[12px] bg-light-surface text-light-on-surface border border-light-outline-variant focus:border-crimson-red focus:ring-1 focus:ring-crimson-red font-body text-sm placeholder:text-light-outline"
-                />
-              </label>
+                <div className="grid grid-cols-3 gap-2">
+                  {SEAT_TYPE_OPTIONS.map((opt) => {
+                    const isSelected = busSeatType === opt.value;
+                    return (
+                      <button
+                        key={opt.value}
+                        type="button"
+                        onClick={() => setBusSeatType(opt.value)}
+                        aria-pressed={isSelected}
+                        className={`min-h-[40px] px-2 py-2 rounded-[12px] font-label text-xs font-semibold border transition-colors cursor-pointer ${
+                          isSelected
+                            ? 'bg-crimson-red text-on-crimson-red border-crimson-red shadow-sm'
+                            : 'bg-light-surface text-light-on-surface border-light-outline-variant hover:bg-light-surface-container-low'
+                        }`}
+                      >
+                        {lang === 'hi' ? opt.labelHi : opt.labelEn}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                <label className="w-full flex flex-col gap-1">
+                  <span className="font-label text-xs font-semibold text-light-on-surface">
+                    {lang === 'hi'
+                      ? 'यात्री का नाम (Passenger Name)'
+                      : 'Passenger Name'}
+                  </span>
+                  <input
+                    ref={passengerInputRef}
+                    type="text"
+                    required
+                    value={passengerName}
+                    onChange={(e) => setPassengerName(e.target.value)}
+                    placeholder="यात्री का नाम लिखें / Full name"
+                    className="w-full px-3 py-2.5 rounded-[12px] bg-light-surface text-light-on-surface border border-light-outline-variant focus:border-crimson-red focus:ring-1 focus:ring-crimson-red font-body text-sm placeholder:text-light-outline"
+                  />
+                </label>
+
+                <label className="w-full flex flex-col gap-1">
+                  <span className="font-label text-xs font-semibold text-light-on-surface">
+                    {lang === 'hi' ? 'मोबाइल नंबर (Mobile)' : 'Mobile Number'}
+                  </span>
+                  <input
+                    type="tel"
+                    inputMode="numeric"
+                    required
+                    value={passengerPhone}
+                    onChange={(e) => setPassengerPhone(e.target.value)}
+                    placeholder="98290XXXXX"
+                    className="w-full px-3 py-2.5 rounded-[12px] bg-light-surface text-light-on-surface border border-light-outline-variant focus:border-crimson-red focus:ring-1 focus:ring-crimson-red font-mono text-[13px] font-bold tabular-nums placeholder:text-light-outline"
+                  />
+                </label>
+
+                <label className="w-full flex flex-col gap-1">
+                  <span className="font-label text-xs font-semibold text-light-on-surface">
+                    {lang === 'hi' ? 'उम्र (Age)' : 'Age'}
+                  </span>
+                  <input
+                    type="number"
+                    min="1"
+                    max="120"
+                    required
+                    value={passengerAge}
+                    onChange={(e) => setPassengerAge(e.target.value)}
+                    placeholder="28"
+                    className="w-full px-3 py-2.5 rounded-[12px] bg-light-surface text-light-on-surface border border-light-outline-variant focus:border-crimson-red focus:ring-1 focus:ring-crimson-red font-mono text-[13px] font-bold tabular-nums placeholder:text-light-outline"
+                  />
+                </label>
+              </div>
 
               <button
                 type="submit"
@@ -322,9 +421,40 @@ export function BusTimetableView({
                   confirmation_number
                 </span>
                 <span className="font-label text-sm font-bold text-on-whatsapp">
-                  Book Seat on WhatsApp
+                  {lang === 'hi'
+                    ? 'सीट बुक करें / Book Seat'
+                    : 'Confirm Booking & WhatsApp'}
                 </span>
               </button>
+
+              {latestBooking && (
+                <div
+                  role="status"
+                  className="rounded-[14px] bg-whatsapp-container text-on-whatsapp-container p-3 flex flex-col gap-1 text-xs"
+                >
+                  <div className="flex items-center gap-1.5 font-title font-bold">
+                    <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+                      check_circle
+                    </span>
+                    <span>
+                      {lang === 'hi'
+                        ? 'बुकिंग दर्ज हो गई!'
+                        : 'Booking Request Saved!'}
+                    </span>
+                  </div>
+                  <p className="font-body">
+                    {latestBooking.passengerName} ({latestBooking.age} yrs,{' '}
+                    {latestBooking.phone}) • {latestBooking.seats} Seat (
+                    {getSeatTypeLabel(latestBooking.seatType)}) •{' '}
+                    {latestBooking.route}
+                  </p>
+                  <p className="font-body text-[11px] opacity-90">
+                    {lang === 'hi'
+                      ? 'एडमिन जल्द ही आपके मोबाइल नंबर पर टिकट किराया भेजेंगे।'
+                      : 'Admin can now view your booking and send the final ticket price.'}
+                  </p>
+                </div>
+              )}
             </form>
           </article>
         </section>

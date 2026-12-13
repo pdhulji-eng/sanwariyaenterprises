@@ -63,10 +63,28 @@ export interface BusRoute {
   fare: string;
 }
 
+export type SeatType = 'upper' | 'lower' | 'car_seat';
+
+export interface BusBooking {
+  id: string;
+  route: string;
+  travelDate: string;
+  seats: number;
+  seatType: SeatType;
+  passengerName: string;
+  phone: string;
+  age: string;
+  ticketPrice: number;
+  priceSentAt?: string;
+  createdAt: string;
+}
+
 export interface CustomerEntry {
   id: string;
   name: string;
   phone: string;
+  age?: string;
+  seatType?: SeatType;
   item: string;
   total: number;
   received: number;

@@ -1,16 +1,20 @@
 import React, { useState } from 'react';
 import {
+  SEAT_TYPE_OPTIONS,
   buildWhatsAppLink,
   formatINR,
+  getSeatTypeLabel,
   triggerExternalLink,
 } from '../data/initialData';
 import {
   AdminProductsState,
   AppView,
   BankDetails,
+  BusBooking,
   CustomerEntry,
   Language,
   ProductItem,
+  SeatType,
 } from '../types';
 import { ResilientImage } from './ResilientImage';
 
@@ -58,6 +62,10 @@ interface OwnerDashboardViewProps {
   onAddCustomer: (entry: Omit<CustomerEntry, 'id'>) => void;
   onRecordPayment: (customerId: string, amount: number) => void;
   onDeleteCustomer: (customerId: string) => void;
+  bookings: BusBooking[];
+  onUpdateBookingPrice: (bookingId: string, ticketPrice: number) => void;
+  onMarkBookingPriceSent: (bookingId: string, ticketPrice: number) => void;
+  onDeleteBooking: (bookingId: string) => void;
   bankDetails: BankDetails;
   onSaveBankDetails: (details: BankDetails) => void;
   onShowToast: (msg: string) => void;
@@ -77,6 +85,10 @@ export function OwnerDashboardView({
   onAddCustomer,
   onRecordPayment,
   onDeleteCustomer,
+  bookings,
+  onUpdateBookingPrice,
+  onMarkBookingPriceSent,
+  onDeleteBooking,
   bankDetails,
   onSaveBankDetails,
   onShowToast,
@@ -92,10 +104,15 @@ export function OwnerDashboardView({
   // Add Customer Form
   const [custName, setCustName] = useState('');
   const [custPhone, setCustPhone] = useState('');
+  const [custAge, setCustAge] = useState('');
+  const [custSeatType, setCustSeatType] = useState<SeatType | ''>('');
   const [custItem, setCustItem] = useState('');
   const [custTotal, setCustTotal] = useState('');
   const [custReceived, setCustReceived] = useState('');
   const [contactPickerMsg, setContactPickerMsg] = useState<string | null>(null);
+
+  // Editable ticket price drafts per booking ID
+  const [priceDrafts, setPriceDrafts] = useState<Record<string, string>>({});
 
   // Inline Receive Payment state
   const [payingCustomerId, setPayingCustomerId] = useState<string | null>(null);
@@ -225,17 +242,59 @@ export function OwnerDashboardView({
     onAddCustomer({
       name: custName.trim(),
       phone: custPhone.trim(),
+      age: custAge.trim() || undefined,
+      seatType: custSeatType || undefined,
       item: custItem.trim() || 'General Khata',
       total: parsedTotal,
       received: parsedReceived,
     });
     setCustName('');
     setCustPhone('');
+    setCustAge('');
+    setCustSeatType('');
     setCustItem('');
     setCustTotal('');
     setCustReceived('');
     setContactPickerMsg(null);
     onShowToast(lang === 'hi' ? 'ग्राहक खाता सेव हुआ' : 'Customer ledger entry saved');
+  };
+
+  const getDraftPrice = (booking: BusBooking): number => {
+    const raw = priceDrafts[booking.id];
+    if (raw === undefined) return booking.ticketPrice;
+    const parsed = parseInt(raw || '0', 10);
+    return Number.isNaN(parsed) ? 0 : Math.max(0, parsed);
+  };
+
+  const handleSaveBookingPrice = (booking: BusBooking) => {
+    const nextPrice = getDraftPrice(booking);
+    onUpdateBookingPrice(booking.id, nextPrice);
+    onShowToast(
+      lang === 'hi'
+        ? `टिकट किराया ${formatINR(nextPrice)} सेव हुआ`
+        : `Ticket price updated to ${formatINR(nextPrice)}`
+    );
+  };
+
+  const handleSendBookingPrice = (booking: BusBooking) => {
+    const finalPrice = getDraftPrice(booking);
+    onMarkBookingPriceSent(booking.id, finalPrice);
+    const seatLabel = getSeatTypeLabel(booking.seatType);
+    const msg =
+      `नमस्ते ${booking.passengerName}, साँवरिया / आशापुरा ट्रैवल्स में आपकी बस सीट बुकिंग विवरण:\n` +
+      `Route: ${booking.route}\n` +
+      `Date: ${booking.travelDate}\n` +
+      `Seats: ${booking.seats} (${seatLabel})\n` +
+      `Age: ${booking.age} yrs\n` +
+      `Ticket Price: ${formatINR(finalPrice)}\n` +
+      `UPI ID: ${bankDetails.upiId}\n` +
+      `संपर्क: सागवाड़ा / नयागांव`;
+    triggerExternalLink(buildWhatsAppLink(booking.phone, msg));
+    onShowToast(
+      lang === 'hi'
+        ? `${booking.passengerName} को टिकट किराया भेजा जा रहा है`
+        : `Sending ticket price to ${booking.passengerName}`
+    );
   };
 
   const handleConfirmPayment = (customerId: string) => {
@@ -375,6 +434,33 @@ export function OwnerDashboardView({
               </span>
             </div>
           </section>
+
+          <button
+            type="button"
+            onClick={() => {
+              document
+                .getElementById('bus-bookings-section')
+                ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }}
+            className="w-full bg-light-surface rounded-[16px] shadow-sm border border-light-outline-variant/40 px-4 py-3 flex items-center justify-between gap-2 hover:bg-light-surface-container-low transition-colors cursor-pointer text-left"
+          >
+            <div className="flex items-center gap-2 min-w-0">
+              <span
+                className="material-symbols-outlined text-[20px] text-crimson-red shrink-0"
+                aria-hidden="true"
+              >
+                directions_bus
+              </span>
+              <span className="font-title text-sm font-bold text-light-on-surface truncate">
+                {lang === 'hi'
+                  ? `बस बुकिंग व किराया (${bookings.length})`
+                  : `All Bus Bookings (${bookings.length})`}
+              </span>
+            </div>
+            <span className="px-2.5 py-1 rounded-full bg-crimson-container text-on-crimson-container font-label text-[11px] font-semibold whitespace-nowrap shrink-0">
+              {bookings.filter((b) => !b.priceSentAt).length} Pending Price
+            </span>
+          </button>
 
           {/* APP SHARE CARD */}
           <article className="w-full bg-amber-container text-on-amber-container rounded-[20px] shadow-sm border border-saffron-amber/30 p-4 flex items-center justify-between gap-3">
@@ -643,6 +729,55 @@ export function OwnerDashboardView({
                 )}
               </div>
 
+              <div className="grid grid-cols-1 sm:grid-cols-[110px_1fr] gap-2.5">
+                <label className="w-full flex flex-col gap-1">
+                  <span className="font-label text-xs font-semibold text-light-on-surface">
+                    {lang === 'hi' ? 'उम्र (Age)' : 'Age (Optional)'}
+                  </span>
+                  <input
+                    type="number"
+                    min="1"
+                    max="120"
+                    value={custAge}
+                    onChange={(e) => setCustAge(e.target.value)}
+                    placeholder="28"
+                    className="w-full px-3 py-2 rounded-[12px] bg-light-surface text-light-on-surface border border-light-outline-variant focus:border-crimson-red focus:ring-1 focus:ring-crimson-red font-mono text-[13px] font-bold tabular-nums placeholder:text-light-outline"
+                  />
+                </label>
+
+                <div className="w-full flex flex-col gap-1">
+                  <span className="font-label text-xs font-semibold text-light-on-surface">
+                    {lang === 'hi'
+                      ? 'सीट प्रकार (Seat Type)'
+                      : 'Type of Seat (Optional)'}
+                  </span>
+                  <div className="grid grid-cols-3 gap-1.5">
+                    {SEAT_TYPE_OPTIONS.map((opt) => {
+                      const isSelected = custSeatType === opt.value;
+                      return (
+                        <button
+                          key={opt.value}
+                          type="button"
+                          onClick={() =>
+                            setCustSeatType((prev) =>
+                              prev === opt.value ? '' : opt.value
+                            )
+                          }
+                          aria-pressed={isSelected}
+                          className={`min-h-[38px] px-2 py-1.5 rounded-[10px] font-label text-[11px] font-semibold border transition-colors cursor-pointer ${
+                            isSelected
+                              ? 'bg-crimson-red text-on-crimson-red border-crimson-red shadow-sm'
+                              : 'bg-light-surface text-light-on-surface border-light-outline-variant hover:bg-light-surface-container-low'
+                          }`}
+                        >
+                          {opt.labelEn}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+
               <label className="w-full flex flex-col gap-1">
                 <span className="font-label text-xs font-semibold text-light-on-surface">
                   {lang === 'hi' ? 'प्रोडक्ट / बस (Optional)' : 'Item (Optional)'}
@@ -716,8 +851,176 @@ export function OwnerDashboardView({
           </article>
         </div>
 
-        {/* RIGHT COLUMN: Customer Ledger & Bank/UPI + Summary Tabs */}
+        {/* RIGHT COLUMN: Bus Bookings, Customer Ledger & Bank/UPI + Summary Tabs */}
         <div className="lg:col-span-6 flex flex-col gap-4">
+          {/* BUS BOOKINGS & EDITABLE TICKET PRICE */}
+          <section
+            id="bus-bookings-section"
+            aria-label="Bus Bookings and Ticket Price"
+            className="flex flex-col gap-3 scroll-mt-20"
+          >
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-1.5">
+                <span
+                  className="material-symbols-outlined text-[20px] text-crimson-red"
+                  aria-hidden="true"
+                >
+                  directions_bus
+                </span>
+                <h2 className="font-title text-[17px] font-bold text-light-on-surface">
+                  {lang === 'hi'
+                    ? 'बस बुकिंग व टिकट किराया'
+                    : 'Bus Bookings & Ticket Price'}
+                </h2>
+              </div>
+              <span className="font-label text-[11px] font-semibold text-light-on-surface-variant tabular-nums">
+                {bookings.length} Bookings
+              </span>
+            </div>
+
+            <div className="flex flex-col gap-3">
+              {bookings.length === 0 && (
+                <div className="bg-light-surface rounded-[20px] border border-light-outline-variant/50 p-5 text-center text-light-on-surface-variant">
+                  <p className="font-body text-sm">
+                    {lang === 'hi'
+                      ? 'अभी कोई बस बुकिंग नहीं आई है।'
+                      : 'No bus bookings received yet.'}
+                  </p>
+                </div>
+              )}
+
+              {bookings.map((booking) => {
+                const draftValue =
+                  priceDrafts[booking.id] ?? String(booking.ticketPrice);
+                const isSent = Boolean(booking.priceSentAt);
+
+                return (
+                  <article
+                    key={booking.id}
+                    className="w-full bg-light-surface text-light-on-surface rounded-[20px] shadow-sm border border-light-outline-variant/50 p-4 flex flex-col gap-3"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <h3 className="font-title text-[15px] font-bold text-light-on-surface">
+                            {booking.passengerName}
+                          </h3>
+                          <span className="px-2 py-0.5 rounded-full bg-amber-container text-on-amber-container font-label text-[11px] font-semibold">
+                            {getSeatTypeLabel(booking.seatType)}
+                          </span>
+                          {booking.age && (
+                            <span className="px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-[11px] font-semibold tabular-nums">
+                              Age: {booking.age}
+                            </span>
+                          )}
+                        </div>
+                        <p className="font-body text-xs font-medium text-light-on-surface-variant mt-0.5">
+                          {booking.route} • {booking.travelDate} • {booking.seats}{' '}
+                          {booking.seats === 1 ? 'Seat' : 'Seats'}
+                        </p>
+                        <a
+                          href={`tel:${booking.phone}`}
+                          className="inline-flex items-center gap-1 font-mono text-xs font-bold text-crimson-red hover:underline mt-1 tabular-nums"
+                        >
+                          <span className="material-symbols-outlined text-[14px]" aria-hidden="true">
+                            call
+                          </span>
+                          <span>{booking.phone}</span>
+                        </a>
+                      </div>
+
+                      <div className="flex items-center gap-1.5 shrink-0">
+                        <span
+                          className={`px-2.5 py-1 rounded-full font-label text-[11px] font-semibold ${
+                            isSent
+                              ? 'bg-whatsapp-container text-on-whatsapp-container'
+                              : 'bg-crimson-container text-on-crimson-container'
+                          }`}
+                        >
+                          {isSent ? 'Price Sent' : 'Pending'}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            onDeleteBooking(booking.id);
+                            onShowToast(
+                              lang === 'hi'
+                                ? `${booking.passengerName} की बुकिंग हटाई गई`
+                                : `Deleted booking for ${booking.passengerName}`
+                            );
+                          }}
+                          aria-label={`Delete booking for ${booking.passengerName}`}
+                          className="w-8 h-8 inline-flex items-center justify-center rounded-[10px] bg-crimson-container text-on-crimson-container hover:opacity-85 cursor-pointer"
+                        >
+                          <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                            delete
+                          </span>
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="bg-light-surface-container-low rounded-[14px] p-3 flex flex-col gap-2">
+                      <div className="flex items-center justify-between gap-2">
+                        <label
+                          htmlFor={`ticket-price-${booking.id}`}
+                          className="font-label text-xs font-semibold text-light-on-surface"
+                        >
+                          {lang === 'hi'
+                            ? 'टिकट किराया (Ticket Price ₹ - Editable)'
+                            : 'Ticket Price (₹ - Editable)'}
+                        </label>
+                        <span className="font-title text-sm font-bold text-crimson-red tabular-nums">
+                          {formatINR(getDraftPrice(booking))}
+                        </span>
+                      </div>
+
+                      <div className="flex flex-wrap sm:flex-nowrap items-stretch gap-2">
+                        <input
+                          id={`ticket-price-${booking.id}`}
+                          type="number"
+                          min="0"
+                          value={draftValue}
+                          onChange={(e) => {
+                            const val = e.target.value;
+                            setPriceDrafts((prev) => ({
+                              ...prev,
+                              [booking.id]: val,
+                            }));
+                            const numeric = parseInt(val || '0', 10);
+                            if (!Number.isNaN(numeric) && numeric >= 0) {
+                              onUpdateBookingPrice(booking.id, numeric);
+                            }
+                          }}
+                          placeholder="Enter ticket price ₹"
+                          className="flex-1 min-w-[110px] px-3 py-2 rounded-[10px] bg-white text-light-on-surface border border-light-outline-variant focus:border-crimson-red focus:ring-1 focus:ring-crimson-red font-mono text-[13px] font-bold tabular-nums"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => handleSaveBookingPrice(booking)}
+                          className="min-h-[40px] px-3 py-2 rounded-[10px] bg-light-surface border border-light-outline-variant text-light-on-surface hover:bg-amber-container font-label text-xs font-semibold cursor-pointer shrink-0"
+                        >
+                          {lang === 'hi' ? 'सेव करें' : 'Save Price'}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleSendBookingPrice(booking)}
+                          className="min-h-[40px] px-3.5 py-2 rounded-[10px] bg-whatsapp text-on-whatsapp shadow-sm hover:opacity-95 inline-flex items-center justify-center gap-1.5 font-label text-xs font-semibold cursor-pointer shrink-0"
+                        >
+                          <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+                            send
+                          </span>
+                          <span>
+                            {lang === 'hi' ? 'किराया भेजें' : 'Send Ticket Price'}
+                          </span>
+                        </button>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </section>
+
           {/* CUSTOMER PAYMENT LIST & WHATSAPP NOTIFICATIONS */}
           <section aria-label="Customer Payment List" className="flex flex-col gap-3">
             <div className="flex items-center justify-between">
@@ -757,9 +1060,21 @@ export function OwnerDashboardView({
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0 flex-1">
-                        <h3 className="font-title text-[15px] font-bold text-light-on-surface">
-                          {customer.name}
-                        </h3>
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <h3 className="font-title text-[15px] font-bold text-light-on-surface">
+                            {customer.name}
+                          </h3>
+                          {customer.seatType && (
+                            <span className="px-2 py-0.5 rounded-full bg-amber-container text-on-amber-container font-label text-[11px] font-semibold">
+                              {getSeatTypeLabel(customer.seatType)}
+                            </span>
+                          )}
+                          {customer.age && (
+                            <span className="px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-[11px] font-semibold tabular-nums">
+                              Age: {customer.age}
+                            </span>
+                          )}
+                        </div>
                         <p className="font-body text-xs font-medium text-light-on-surface-variant">
                           {customer.phone
                             ? `${customer.item} • ${customer.phone}`

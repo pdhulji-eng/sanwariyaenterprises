@@ -1,9 +1,11 @@
 import {
   BankDetails,
+  BusBooking,
   BusRoute,
   CustomerEntry,
   GalleryPhoto,
   ProductItem,
+  SeatType,
 } from '../types';
 
 export const OWNER_PHONE = '9512845002';
@@ -259,6 +261,43 @@ export const BUS_ROUTES: BusRoute[] = [
   },
 ];
 
+export const SEAT_TYPE_OPTIONS: Array<{
+  value: SeatType;
+  labelEn: string;
+  labelHi: string;
+}> = [
+  { value: 'upper', labelEn: 'Upper', labelHi: 'ऊपर (Upper)' },
+  { value: 'lower', labelEn: 'Lower', labelHi: 'नीचे (Lower)' },
+  { value: 'car_seat', labelEn: 'Car Seat', labelHi: 'कार सीट (Car Seat)' },
+];
+
+export function getSeatTypeLabel(seatType: SeatType): string {
+  const match = SEAT_TYPE_OPTIONS.find((opt) => opt.value === seatType);
+  return match ? match.labelEn : 'Upper';
+}
+
+export function getDefaultFareForRoute(routeValue: string): number {
+  const route = BUS_ROUTES.find((r) => r.routeValue === routeValue);
+  if (!route) return 0;
+  const digits = route.fare.replace(/\D/g, '');
+  return parseInt(digits || '0', 10) || 0;
+}
+
+export const INITIAL_BOOKINGS: BusBooking[] = [
+  {
+    id: 'booking-1',
+    route: 'Sagwara to Mumbai',
+    travelDate: '2026-12-15',
+    seats: 2,
+    seatType: 'lower',
+    passengerName: 'राजेश पाटीदार',
+    phone: '9829045678',
+    age: '32',
+    ticketPrice: 2200,
+    createdAt: '2026-12-13T08:30:00.000Z',
+  },
+];
+
 export const INITIAL_CUSTOMERS: CustomerEntry[] = [
   {
     id: 'cust-1',
@@ -280,6 +319,8 @@ export const INITIAL_CUSTOMERS: CustomerEntry[] = [
     id: 'cust-3',
     name: 'अशोक जैन (सागवाड़ा)',
     phone: '9928111222',
+    age: '41',
+    seatType: 'upper',
     item: 'Sagwara → Mumbai (2 Seats)',
     total: 13000,
     received: 13000,
