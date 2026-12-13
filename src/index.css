@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --color-crimson-red: #B91C1C;
+  --color-on-crimson-red: #FFFFFF;
+  --color-crimson-container: #FFEDEA;
+  --color-on-crimson-container: #690005;
+  --color-saffron-amber: #D97706;
+  --color-on-saffron-amber: #2F1500;
+  --color-amber-container: #FEF3C7;
+  --color-on-amber-container: #4D2600;
+  --color-whatsapp: #006D30;
+  --color-on-whatsapp: #FFFFFF;
+  --color-whatsapp-container: #DCFCE7;
+  --color-on-whatsapp-container: #00210A;
+  --color-light-primary: #B91C1C;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #FFEDEA;
+  --color-light-on-primary-container: #690005;
+  --color-light-secondary: #904D00;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #FEF3C7;
+  --color-light-on-secondary-container: #4D2600;
+  --color-light-background: #F8F7F5;
+  --color-light-on-background: #1F1A19;
+  --color-light-surface: #FFFFFF;
+  --color-light-on-surface: #1F1A19;
+  --color-light-surface-container-low: #FFF8F6;
+  --color-light-surface-container: #F3EFED;
+  --color-light-surface-container-high: #EAE4E1;
+  --color-light-on-surface-variant: #5B403D;
+  --color-light-outline: #8F6F6C;
+  --color-light-outline-variant: #E4BEB9;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+
+  --font-headline: "Poppins", "Noto Sans Devanagari", sans-serif;
+  --font-title: "Noto Sans Devanagari", "Poppins", sans-serif;
+  --font-body: "Noto Sans Devanagari", "Poppins", sans-serif;
+  --font-label: "Noto Sans Devanagari", "Poppins", sans-serif;
+  --font-mono: "PT Mono", monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .material-symbols-outlined {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    line-height: 1 !important;
+    box-sizing: content-box;
+    overflow: hidden;
+    white-space: nowrap;
+    direction: ltr;
+    vertical-align: middle;
+    user-select: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

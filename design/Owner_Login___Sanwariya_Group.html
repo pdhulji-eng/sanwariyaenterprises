@@ -1,0 +1,270 @@
+<!DOCTYPE html><html lang="hi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Owner Login — साँवरिया ग्रुप (Sanwariya Group)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2f17ccc34abb30b4===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'crimson-red': '#B91C1C',
+        'on-crimson-red': '#FFFFFF',
+        'crimson-container': '#FFEDEA',
+        'on-crimson-container': '#690005',
+        'saffron-amber': '#D97706',
+        'on-saffron-amber': '#2F1500',
+        'amber-container': '#FEF3C7',
+        'on-amber-container': '#4D2600',
+        'whatsapp': '#006D30',
+        'on-whatsapp': '#FFFFFF',
+        'whatsapp-container': '#DCFCE7',
+        'on-whatsapp-container': '#00210A',
+        'light-primary': '#B91C1C',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FFEDEA',
+        'light-on-primary-container': '#690005',
+        'light-secondary': '#904D00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FEF3C7',
+        'light-on-secondary-container': '#4D2600',
+        'light-background': '#F8F7F5',
+        'light-on-background': '#1F1A19',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#1F1A19',
+        'light-surface-container-low': '#FFF8F6',
+        'light-surface-container': '#F3EFED',
+        'light-surface-container-high': '#EAE4E1',
+        'light-on-surface-variant': '#5B403D',
+        'light-outline': '#8F6F6C',
+        'light-outline-variant': '#E4BEB9',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '20px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Noto Sans Devanagari"', 'sans-serif'],
+        'body': ['"Noto Sans Devanagari"', 'sans-serif'],
+        'label': ['"Noto Sans Devanagari"', 'sans-serif'],
+        'mono': ['"PT Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'headline-sm': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;family=PT+Mono:wght@400;700&amp;family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-screen w-full max-w-[390px] mx-auto bg-light-background flex flex-col relative">
+
+    <!-- TOP BRAND HEADER -->
+    <header class="bg-crimson-red bg-gradient-to-r from-crimson-red to-light-secondary text-on-crimson-red px-page-margin pt-gutter-lg pb-gutter-xl rounded-b-xl shadow-md">
+      <div class="flex items-center justify-between gap-gutter-sm mb-gutter-lg">
+        <a data-component-id="button-icon" data-component-type="button" data-component-variant="icon" href="../sanwariya-home/SanwariyaGroup.html" aria-label="Back to Sanwariya Group home" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface/20 text-on-crimson-red hover:bg-light-surface/30 transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </a>
+
+        <button id="lang-toggle" type="button" aria-label="Toggle Hindi and English language" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface text-crimson-red shadow-sm hover:bg-crimson-container transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-crimson-red whitespace-nowrap">हिंदी / EN</span>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-gutter-md">
+        <div class="w-12 h-12 rounded-xl bg-light-surface text-crimson-red flex items-center justify-center shadow-sm shrink-0">
+          <span class="material-symbols-outlined text-[28px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">admin_panel_settings</span>
+        </div>
+        <div class="min-w-0">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-crimson-red leading-tight" data-hi="साँवरिया ग्रुप (Owner Panel)" data-en="Sanwariya Group (Owner Panel)">
+            साँवरिया ग्रुप (Owner Panel)
+          </h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-crimson-red/90 mt-0.5" data-hi="नयागांव (आसपुर) • सागवाड़ा" data-en="Nayagaon (Aspur) • Sagwara">
+            नयागांव (आसपुर) • सागवाड़ा
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <!-- AUTH LOGIN CARD -->
+    <main class="flex-1 px-page-margin -mt-4 pb-gutter-xl flex flex-col justify-between gap-gutter-lg">
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full bg-light-surface text-light-on-surface rounded-xl shadow-md border border-light-outline-variant/40 p-gutter-lg flex flex-col gap-gutter-lg">
+        <header class="flex flex-col gap-gutter-xs">
+          <span class="inline-flex self-start items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-amber-container text-on-amber-container">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">lock</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-amber-container" data-hi="ओनर एडमिन लॉगिन" data-en="Owner Admin Access">ओनर एडमिन लॉगिन</span>
+          </span>
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface mt-1" data-hi="अपने बिजनेस अकाउंट में लॉगिन करें" data-en="Sign in to Manage Business">
+            अपने बिजनेस अकाउंट में लॉगिन करें
+          </h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant" data-hi="लाइव ऑफर, आटा चक्की रेट व बस बुकिंग अपडेट करने के लिए लॉगिन करें।" data-en="Update live notices, product rates, and daily bus seat inquiries.">
+            लाइव ऑफर, आटा चक्की रेट व बस बुकिंग अपडेट करने के लिए लॉगिन करें।
+          </p>
+        </header>
+
+        <form id="owner-login-form" class="flex flex-col gap-gutter-md">
+          <!-- Owner Mobile Number -->
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="w-full flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface" data-hi="मोबाइल नंबर (Owner Mobile)" data-en="Owner Mobile Number">मोबाइल नंबर (Owner Mobile)</span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 pointer-events-none">call</span>
+              <input id="owner-mobile" type="tel" inputmode="numeric" value="9512845002" placeholder="10-digit mobile number" required class="w-full pl-10 pr-gutter-md py-gutter-md rounded-md bg-light-surface text-light-on-surface border border-light-outline-variant focus:border-crimson-red focus:ring-1 focus:ring-crimson-red font-mono text-mono-sm tabular-nums placeholder:text-light-outline">
+            </div>
+          </label>
+
+          <!-- Password / PIN with Reveal -->
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="w-full flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface" data-hi="पासवर्ड / पिन (Password or PIN)" data-en="Password / 4-Digit PIN">पासवर्ड / पिन (Password or PIN)</span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 pointer-events-none">key</span>
+              <input id="owner-pin" type="password" autocomplete="current-password" placeholder="••••••" required class="w-full pl-10 pr-11 py-gutter-md rounded-md bg-light-surface text-light-on-surface border border-light-outline-variant focus:border-crimson-red focus:ring-1 focus:ring-crimson-red font-body text-body-md placeholder:text-light-outline">
+              <button id="toggle-pin" type="button" aria-label="Show password" class="absolute right-2 p-gutter-xs rounded-md text-light-on-surface-variant hover:text-light-on-surface">
+                <span id="toggle-pin-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </label>
+
+          <!-- Remember & Forgot PIN -->
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <label class="inline-flex items-center gap-gutter-xs cursor-pointer">
+              <input type="checkbox" checked class="w-4 h-4 rounded-sm border-light-outline-variant text-crimson-red focus:ring-crimson-red">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant" data-hi="लॉगिन याद रखें" data-en="Remember device">लॉगिन याद रखें</span>
+            </label>
+
+            <a href="https://wa.me/919512845002?text=Reset%20Owner%20PIN%20Request" target="_blank" rel="noopener noreferrer" data-design-text-token="label-md" class="font-label text-label-md text-crimson-red hover:underline" data-hi="पिन भूल गए?" data-en="Forgot PIN?">
+              पिन भूल गए?
+            </a>
+          </div>
+
+          <!-- Feedback message (hidden until submit) -->
+          <div id="login-status" hidden role="status" class="p-gutter-md rounded-md bg-whatsapp-container text-on-whatsapp-container flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-whatsapp-container">लॉगिन सफल! ओनर डैशबोर्ड खुल रहा है...</span>
+          </div>
+
+          <!-- Primary Login Button -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md bg-crimson-red text-on-crimson-red shadow-sm hover:opacity-95 active:scale-[0.99] transition-transform duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">login</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-crimson-red" data-hi="लॉगिन करें / Sign In" data-en="Sign In to Owner Panel">लॉगिन करें / Sign In</span>
+          </button>
+        </form>
+      </article>
+
+      <!-- Footer Return Link -->
+      <div class="flex flex-col items-center gap-gutter-sm text-center pt-gutter-sm">
+        <a href="../sanwariya-home/SanwariyaGroup.html" class="inline-flex items-center gap-gutter-xs text-light-on-surface-variant hover:text-crimson-red transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">storefront</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md" data-hi="कस्टमर ऐप होम पर वापस जाएं" data-en="Return to Customer App">कस्टमर ऐप होम पर वापस जाएं</span>
+        </a>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+          Sanwariya Enterprises &amp; Travels • Sagwara
+        </p>
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      // Password / PIN Reveal Toggle
+      var pinInput = document.getElementById('owner-pin');
+      var togglePinBtn = document.getElementById('toggle-pin');
+      var togglePinIcon = document.getElementById('toggle-pin-icon');
+
+      if (togglePinBtn && pinInput && togglePinIcon) {
+        togglePinBtn.addEventListener('click', function () {
+          var isHidden = pinInput.getAttribute('type') === 'password';
+          pinInput.setAttribute('type', isHidden ? 'text' : 'password');
+          togglePinIcon.textContent = isHidden ? 'visibility_off' : 'visibility';
+          togglePinBtn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+        });
+      }
+
+      // Login Submit Feedback
+      var loginForm = document.getElementById('owner-login-form');
+      var loginStatus = document.getElementById('login-status');
+      if (loginForm && loginStatus) {
+        loginForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          loginStatus.removeAttribute('hidden');
+          setTimeout(function () {
+            window.location.href = '../owner-dashboard/OwnerDashboard.html';
+          }, 500);
+        });
+      }
+
+      // Bilingual Toggle
+      var langToggle = document.getElementById('lang-toggle');
+      var isHindi = true;
+      if (langToggle) {
+        langToggle.addEventListener('click', function () {
+          isHindi = !isHindi;
+          document.querySelectorAll('[data-hi][data-en]').forEach(function (el) {
+            el.textContent = isHindi ? el.getAttribute('data-hi') : el.getAttribute('data-en');
+          });
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,555 @@
+<!DOCTYPE html><html lang="hi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>बस समय सारणी व बुकिंग — साँवरिया / आशापुरा ट्रैवल्स</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2f17ccc34abb30b4===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'crimson-red': '#B91C1C',
+        'on-crimson-red': '#FFFFFF',
+        'crimson-container': '#FFEDEA',
+        'on-crimson-container': '#690005',
+        'saffron-amber': '#D97706',
+        'on-saffron-amber': '#2F1500',
+        'amber-container': '#FEF3C7',
+        'on-amber-container': '#4D2600',
+        'whatsapp': '#006D30',
+        'on-whatsapp': '#FFFFFF',
+        'whatsapp-container': '#DCFCE7',
+        'on-whatsapp-container': '#00210A',
+        'light-primary': '#B91C1C',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FFEDEA',
+        'light-on-primary-container': '#690005',
+        'light-secondary': '#904D00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FEF3C7',
+        'light-on-secondary-container': '#4D2600',
+        'light-background': '#F8F7F5',
+        'light-on-background': '#1F1A19',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#1F1A19',
+        'light-surface-container-low': '#FFF8F6',
+        'light-surface-container': '#F3EFED',
+        'light-surface-container-high': '#EAE4E1',
+        'light-on-surface-variant': '#5B403D',
+        'light-outline': '#8F6F6C',
+        'light-outline-variant': '#E4BEB9',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '20px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Noto Sans Devanagari"', 'sans-serif'],
+        'body': ['"Noto Sans Devanagari"', 'sans-serif'],
+        'label': ['"Noto Sans Devanagari"', 'sans-serif'],
+        'mono': ['"PT Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'headline-sm': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;family=PT+Mono:wght@400;700&amp;family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-screen w-full max-w-[390px] mx-auto bg-light-background flex flex-col pb-24 relative">
+
+    <!-- CONTEXTUAL HEADER -->
+    <header class="sticky top-0 z-30 bg-crimson-red bg-gradient-to-r from-crimson-red to-light-secondary text-on-crimson-red shadow-md">
+      <div class="px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0 flex-1">
+          <a data-component-id="button-icon" data-component-type="button" data-component-variant="icon" href="../sanwariya-home/SanwariyaGroup.html" aria-label="Back to Sanwariya Group home" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface/20 text-on-crimson-red hover:bg-light-surface/30 transition-colors duration-state-change ease-state-change shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+          </a>
+          <div class="min-w-0">
+            <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-crimson-red leading-tight truncate" data-hi="बस समय सारणी व बुकिंग" data-en="Bus Timetable &amp; Booking">
+              बस समय सारणी व बुकिंग
+            </h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-crimson-red/90 truncate" data-hi="साँवरिया / आशापुरा ट्रैवल्स" data-en="Sanwariya / Ashapura Travels">
+              साँवरिया / आशापुरा ट्रैवल्स
+            </p>
+          </div>
+        </div>
+
+        <button id="lang-toggle" type="button" aria-label="Toggle Hindi and English language" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface text-crimson-red shadow-sm hover:bg-crimson-container transition-colors duration-state-change ease-state-change shrink-0">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-crimson-red whitespace-nowrap">हिंदी / EN</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="px-page-margin pt-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- TRAVEL BANNER (200px) -->
+      <section aria-label="Sleeper Bus Service Banner">
+        <div class="relative w-full h-[200px] rounded-xl overflow-hidden shadow-md bg-light-surface-container">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDlY91_uJ9VCv5jBh4lV2hOPtXl1QkbjxF1lCxEisIA1__h7AOld7Vd_PTmCyNKWSkUDj0RQ4pBV83361oC3hZ_iVJWkDkYdrHkZP8FlZGACHJQtaeA36DRGnGcGar2YvwtSKfp9EjFFEIbGwRNMtNchrw6OIklr5acZzYMoXs0RUBRtNuBAsplsq9KqpMXylGd_NTINEqNR83ZflWjDUI2xrYl0EnTjFgNsHW6LoliZCHumw41y3f1zi1g" alt="Sanwariya / Ashapura Travels Daily Sleeper Bus" class="w-full h-full object-cover" data-stitch-original-src="df43b765ae250605===../../images/travels_bus_banner.jpg">
+          <div class="absolute inset-0 bg-gradient-to-t from-light-on-surface/85 via-light-on-surface/35 to-transparent flex flex-col justify-end p-gutter-lg">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-amber-container">Daily AC / Non-AC Sleeper</span>
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-crimson-red" data-hi="सागवाड़ा • नयागांव (आसपुर) से सीधी बस" data-en="Direct Sleeper Bus from Sagwara &amp; Nayagaon">
+              सागवाड़ा • नयागांव (आसपुर) से सीधी बस
+            </h2>
+          </div>
+        </div>
+      </section>
+
+      <!-- ROUTE FILTER CHIPS -->
+      <section aria-label="Filter Routes" class="flex flex-wrap gap-gutter-xs">
+        <button type="button" data-filter="all" class="route-filter px-gutter-md py-gutter-xs rounded-full bg-crimson-red text-on-crimson-red shadow-sm transition-colors duration-state-change">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">All Routes</span>
+        </button>
+        <button type="button" data-filter="Mumbai" class="route-filter px-gutter-md py-gutter-xs rounded-full bg-light-surface text-light-on-surface border border-light-outline-variant transition-colors duration-state-change">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Mumbai</span>
+        </button>
+        <button type="button" data-filter="Ahmedabad" class="route-filter px-gutter-md py-gutter-xs rounded-full bg-light-surface text-light-on-surface border border-light-outline-variant transition-colors duration-state-change">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Ahmedabad</span>
+        </button>
+        <button type="button" data-filter="Surat" class="route-filter px-gutter-md py-gutter-xs rounded-full bg-light-surface text-light-on-surface border border-light-outline-variant transition-colors duration-state-change">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Surat</span>
+        </button>
+        <button type="button" data-filter="Indore" class="route-filter px-gutter-md py-gutter-xs rounded-full bg-light-surface text-light-on-surface border border-light-outline-variant transition-colors duration-state-change">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Indore</span>
+        </button>
+        <button type="button" data-filter="Rajkot" class="route-filter px-gutter-md py-gutter-xs rounded-full bg-light-surface text-light-on-surface border border-light-outline-variant transition-colors duration-state-change">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Rajkot</span>
+        </button>
+        <button type="button" data-filter="Jaipur" class="route-filter px-gutter-md py-gutter-xs rounded-full bg-light-surface text-light-on-surface border border-light-outline-variant transition-colors duration-state-change">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Jaipur</span>
+        </button>
+      </section>
+
+      <!-- DAILY ROUTE TIMETABLE LIST -->
+      <section aria-label="Daily Route Timetable" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface" data-hi="दैनिक बस समय सारणी (Timetable)" data-en="Daily Bus Timetable">
+            दैनिक बस समय सारणी (Timetable)
+          </h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Daily Service</span>
+        </div>
+
+        <!-- Route 1: Mumbai -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-route-city="Mumbai" class="timetable-card w-full bg-light-surface text-light-on-surface rounded-xl shadow-sm border border-light-outline-variant/50 p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Sagwara → Mumbai</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">सागवाड़ा • नयागांव (आसपुर) → मुंबई</p>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-amber-container text-on-amber-container shrink-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-amber-container">AC Sleeper 2+1</span>
+            </span>
+          </div>
+
+          <div class="grid grid-cols-3 items-center gap-gutter-xs bg-light-surface-container-low rounded-lg p-gutter-sm">
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block">Departure</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-crimson-red tabular-nums">04:30 PM</span>
+            </div>
+            <div class="flex flex-col items-center">
+              <span class="material-symbols-outlined text-[18px] text-light-outline" aria-hidden="true">arrow_forward</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">14h 30m</span>
+            </div>
+            <div class="text-right">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block">Arrival</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">07:00 AM</span>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-whatsapp tabular-nums">₹1,100 / seat</span>
+            <button type="button" data-select-route="Sagwara to Mumbai" class="select-route-btn px-gutter-md py-gutter-sm rounded-md bg-crimson-red text-on-crimson-red shadow-sm hover:opacity-95 transition-opacity duration-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-crimson-red">Book Seat</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Route 2: Ahmedabad -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-route-city="Ahmedabad" class="timetable-card w-full bg-light-surface text-light-on-surface rounded-xl shadow-sm border border-light-outline-variant/50 p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Sagwara → Ahmedabad</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">सागवाड़ा • नयागांव (आसपुर) → अहमदाबाद</p>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-amber-container text-on-amber-container shrink-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-amber-container">AC / Non-AC</span>
+            </span>
+          </div>
+
+          <div class="grid grid-cols-3 items-center gap-gutter-xs bg-light-surface-container-low rounded-lg p-gutter-sm">
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block">Departure</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-crimson-red tabular-nums">09:30 PM</span>
+            </div>
+            <div class="flex flex-col items-center">
+              <span class="material-symbols-outlined text-[18px] text-light-outline" aria-hidden="true">arrow_forward</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">08h 00m</span>
+            </div>
+            <div class="text-right">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block">Arrival</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">05:30 AM</span>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-whatsapp tabular-nums">₹550 / seat</span>
+            <button type="button" data-select-route="Sagwara to Ahmedabad" class="select-route-btn px-gutter-md py-gutter-sm rounded-md bg-crimson-red text-on-crimson-red shadow-sm hover:opacity-95 transition-opacity duration-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-crimson-red">Book Seat</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Route 3: Surat -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-route-city="Surat" class="timetable-card w-full bg-light-surface text-light-on-surface rounded-xl shadow-sm border border-light-outline-variant/50 p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Sagwara → Surat</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">सागवाड़ा • नयागांव (आसपुर) → सूरत</p>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-amber-container text-on-amber-container shrink-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-amber-container">AC Sleeper</span>
+            </span>
+          </div>
+
+          <div class="grid grid-cols-3 items-center gap-gutter-xs bg-light-surface-container-low rounded-lg p-gutter-sm">
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block">Departure</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-crimson-red tabular-nums">07:00 PM</span>
+            </div>
+            <div class="flex flex-col items-center">
+              <span class="material-symbols-outlined text-[18px] text-light-outline" aria-hidden="true">arrow_forward</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">11h 00m</span>
+            </div>
+            <div class="text-right">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block">Arrival</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">06:00 AM</span>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-whatsapp tabular-nums">₹750 / seat</span>
+            <button type="button" data-select-route="Sagwara to Surat" class="select-route-btn px-gutter-md py-gutter-sm rounded-md bg-crimson-red text-on-crimson-red shadow-sm hover:opacity-95 transition-opacity duration-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-crimson-red">Book Seat</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Route 4: Indore -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-route-city="Indore" class="timetable-card w-full bg-light-surface text-light-on-surface rounded-xl shadow-sm border border-light-outline-variant/50 p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Sagwara → Indore</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">सागवाड़ा • नयागांव (आसपुर) → इंदौर</p>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-amber-container text-on-amber-container shrink-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-amber-container">Sleeper Coach</span>
+            </span>
+          </div>
+
+          <div class="grid grid-cols-3 items-center gap-gutter-xs bg-light-surface-container-low rounded-lg p-gutter-sm">
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block">Departure</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-crimson-red tabular-nums">08:15 PM</span>
+            </div>
+            <div class="flex flex-col items-center">
+              <span class="material-symbols-outlined text-[18px] text-light-outline" aria-hidden="true">arrow_forward</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">10h 00m</span>
+            </div>
+            <div class="text-right">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block">Arrival</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">06:15 AM</span>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-whatsapp tabular-nums">₹650 / seat</span>
+            <button type="button" data-select-route="Sagwara to Indore" class="select-route-btn px-gutter-md py-gutter-sm rounded-md bg-crimson-red text-on-crimson-red shadow-sm hover:opacity-95 transition-opacity duration-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-crimson-red">Book Seat</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Route 5: Rajkot -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-route-city="Rajkot" class="timetable-card w-full bg-light-surface text-light-on-surface rounded-xl shadow-sm border border-light-outline-variant/50 p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Sagwara → Rajkot</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">सागवाड़ा • नयागांव (आसपुर) → राजकोट</p>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-amber-container text-on-amber-container shrink-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-amber-container">AC Sleeper</span>
+            </span>
+          </div>
+
+          <div class="grid grid-cols-3 items-center gap-gutter-xs bg-light-surface-container-low rounded-lg p-gutter-sm">
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block">Departure</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-crimson-red tabular-nums">06:30 PM</span>
+            </div>
+            <div class="flex flex-col items-center">
+              <span class="material-symbols-outlined text-[18px] text-light-outline" aria-hidden="true">arrow_forward</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">12h 00m</span>
+            </div>
+            <div class="text-right">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block">Arrival</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">06:30 AM</span>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-whatsapp tabular-nums">₹850 / seat</span>
+            <button type="button" data-select-route="Sagwara to Rajkot" class="select-route-btn px-gutter-md py-gutter-sm rounded-md bg-crimson-red text-on-crimson-red shadow-sm hover:opacity-95 transition-opacity duration-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-crimson-red">Book Seat</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Route 6: Jaipur -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" data-route-city="Jaipur" class="timetable-card w-full bg-light-surface text-light-on-surface rounded-xl shadow-sm border border-light-outline-variant/50 p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Sagwara → Jaipur</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">सागवाड़ा • नयागांव (आसपुर) → जयपुर</p>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-amber-container text-on-amber-container shrink-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-amber-container">AC Sleeper</span>
+            </span>
+          </div>
+
+          <div class="grid grid-cols-3 items-center gap-gutter-xs bg-light-surface-container-low rounded-lg p-gutter-sm">
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block">Departure</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-crimson-red tabular-nums">08:00 PM</span>
+            </div>
+            <div class="flex flex-col items-center">
+              <span class="material-symbols-outlined text-[18px] text-light-outline" aria-hidden="true">arrow_forward</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">10h 45m</span>
+            </div>
+            <div class="text-right">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block">Arrival</span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">06:45 AM</span>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-whatsapp tabular-nums">₹700 / seat</span>
+            <button type="button" data-select-route="Sagwara to Jaipur" class="select-route-btn px-gutter-md py-gutter-sm rounded-md bg-crimson-red text-on-crimson-red shadow-sm hover:opacity-95 transition-opacity duration-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-crimson-red">Book Seat</span>
+            </button>
+          </div>
+        </article>
+      </section>
+
+      <!-- BUS SEAT BOOKING INQUIRY FORM -->
+      <section id="booking-form-section" aria-label="Seat Booking Form">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full bg-light-surface text-light-on-surface rounded-xl shadow-md border border-light-outline-variant/40 p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex flex-col gap-gutter-xs">
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Bus Seat Booking Inquiry</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">सीट कन्फर्म करने के लिए विवरण भरें</p>
+          </header>
+
+          <form id="bus-booking-form" class="flex flex-col gap-gutter-md">
+            <label class="w-full flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Route (यात्रा मार्ग)</span>
+              <select id="bus-route" class="w-full px-gutter-md py-gutter-md rounded-md bg-light-surface text-light-on-surface border border-light-outline-variant focus:border-crimson-red focus:ring-1 focus:ring-crimson-red font-body text-body-md">
+                <option value="Sagwara to Mumbai">Sagwara to Mumbai (सागवाड़ा → मुंबई)</option>
+                <option value="Sagwara to Ahmedabad">Sagwara to Ahmedabad (सागवाड़ा → अहमदाबाद)</option>
+                <option value="Sagwara to Surat">Sagwara to Surat (सागवाड़ा → सूरत)</option>
+                <option value="Sagwara to Indore">Sagwara to Indore (सागवाड़ा → इंदौर)</option>
+                <option value="Sagwara to Rajkot">Sagwara to Rajkot (सागवाड़ा → राजकोट)</option>
+                <option value="Sagwara to Jaipur">Sagwara to Jaipur (सागवाड़ा → जयपुर)</option>
+              </select>
+            </label>
+
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <label class="w-full flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Travel Date (दिनांक)</span>
+                <input id="bus-date" type="date" value="2026-12-14" class="w-full px-gutter-sm py-gutter-md rounded-md bg-light-surface text-light-on-surface border border-light-outline-variant focus:border-crimson-red focus:ring-1 focus:ring-crimson-red font-body text-body-md tabular-nums">
+              </label>
+
+              <label class="w-full flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Seats (सीट संख्या)</span>
+                <select id="bus-seats" class="w-full px-gutter-sm py-gutter-md rounded-md bg-light-surface text-light-on-surface border border-light-outline-variant focus:border-crimson-red focus:ring-1 focus:ring-crimson-red font-body text-body-md tabular-nums">
+                  <option value="1">1 Seat</option>
+                  <option value="2">2 Seats</option>
+                  <option value="3">3 Seats</option>
+                  <option value="4">4 Seats</option>
+                  <option value="5">5 Seats</option>
+                </select>
+              </label>
+            </div>
+
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="w-full flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Passenger Name (यात्री का नाम)</span>
+              <input id="passenger-name" type="text" placeholder="यात्री का नाम लिखें / Enter full name" class="w-full px-gutter-md py-gutter-md rounded-md bg-light-surface text-light-on-surface border border-light-outline-variant focus:border-crimson-red focus:ring-1 focus:ring-crimson-red font-body text-body-md placeholder:text-light-outline">
+            </label>
+
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md bg-whatsapp text-on-whatsapp shadow-sm hover:opacity-95 transition-opacity duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">confirmation_number</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-whatsapp">Book Seat on WhatsApp</span>
+            </button>
+          </form>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- STICKY BOTTOM ACTION BAR (Verbatim from Home) -->
+    <nav aria-label="Quick Contact Actions" class="fixed bottom-0 left-0 right-0 z-40">
+      <div class="w-full max-w-[390px] mx-auto bg-light-surface border-t border-light-outline-variant/60 shadow-lg px-page-margin py-gutter-md grid grid-cols-[1.2fr_1fr] gap-gutter-sm">
+        <a data-component-id="button-primary" data-component-type="button" data-component-variant="primary" href="tel:+919512845002" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-md rounded-md bg-crimson-red text-on-crimson-red shadow-sm hover:opacity-95 transition-opacity duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">call</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-crimson-red tabular-nums text-center">Call Owner (9512845002)</span>
+        </a>
+
+        <a data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" href="https://wa.me/919512845002" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-md rounded-md bg-whatsapp text-on-whatsapp shadow-sm hover:opacity-95 transition-opacity duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chat</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-whatsapp text-center">Direct WhatsApp</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      // Route filter chips
+      var filterButtons = document.querySelectorAll('.route-filter');
+      var timetableCards = document.querySelectorAll('.timetable-card');
+
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var selected = btn.getAttribute('data-filter');
+          filterButtons.forEach(function (b) {
+            b.classList.remove('bg-crimson-red', 'text-on-crimson-red', 'shadow-sm');
+            b.classList.add('bg-light-surface', 'text-light-on-surface', 'border', 'border-light-outline-variant');
+          });
+          btn.classList.remove('bg-light-surface', 'text-light-on-surface', 'border', 'border-light-outline-variant');
+          btn.classList.add('bg-crimson-red', 'text-on-crimson-red', 'shadow-sm');
+
+          timetableCards.forEach(function (card) {
+            var city = card.getAttribute('data-route-city');
+            if (selected === 'all' || city === selected) {
+              card.removeAttribute('hidden');
+            } else {
+              card.setAttribute('hidden', '');
+            }
+          });
+        });
+      });
+
+      // Book Seat button on timetable cards -> preselect route & scroll to form
+      var selectButtons = document.querySelectorAll('.select-route-btn');
+      var routeSelect = document.getElementById('bus-route');
+      var formSection = document.getElementById('booking-form-section');
+      var passengerInput = document.getElementById('passenger-name');
+
+      selectButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var routeVal = btn.getAttribute('data-select-route');
+          if (routeSelect && routeVal) {
+            routeSelect.value = routeVal;
+          }
+          if (formSection) {
+            formSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+          if (passengerInput) {
+            setTimeout(function () { passengerInput.focus(); }, 350);
+          }
+        });
+      });
+
+      // Language Toggle
+      var langToggle = document.getElementById('lang-toggle');
+      var isHindi = true;
+      if (langToggle) {
+        langToggle.addEventListener('click', function () {
+          isHindi = !isHindi;
+          document.querySelectorAll('[data-hi][data-en]').forEach(function (el) {
+            el.textContent = isHindi ? el.getAttribute('data-hi') : el.getAttribute('data-en');
+          });
+        });
+      }
+
+      // WhatsApp Booking Form
+      var busForm = document.getElementById('bus-booking-form');
+      if (busForm) {
+        busForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var route = document.getElementById('bus-route').value;
+          var date = document.getElementById('bus-date').value;
+          var seats = document.getElementById('bus-seats').value;
+          var name = document.getElementById('passenger-name').value || 'Passenger';
+          var msg = 'Bus Seat Booking Inquiry%0ARoute: ' + encodeURIComponent(route) +
+                    '%0ADate: ' + encodeURIComponent(date) +
+                    '%0ASeats: ' + encodeURIComponent(seats) +
+                    '%0APassenger: ' + encodeURIComponent(name);
+          window.open('https://wa.me/919512845002?text=' + msg, '_blank');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

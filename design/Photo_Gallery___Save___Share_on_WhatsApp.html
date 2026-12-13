@@ -1,0 +1,471 @@
+<!DOCTYPE html><html lang="hi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>फोटो गैलरी — साँवरिया ग्रुप (Sanwariya Group)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2f17ccc34abb30b4===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'crimson-red': '#B91C1C',
+        'on-crimson-red': '#FFFFFF',
+        'crimson-container': '#FFEDEA',
+        'on-crimson-container': '#690005',
+        'saffron-amber': '#D97706',
+        'on-saffron-amber': '#2F1500',
+        'amber-container': '#FEF3C7',
+        'on-amber-container': '#4D2600',
+        'whatsapp': '#006D30',
+        'on-whatsapp': '#FFFFFF',
+        'whatsapp-container': '#DCFCE7',
+        'on-whatsapp-container': '#00210A',
+        'light-primary': '#B91C1C',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FFEDEA',
+        'light-on-primary-container': '#690005',
+        'light-secondary': '#904D00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FEF3C7',
+        'light-on-secondary-container': '#4D2600',
+        'light-background': '#F8F7F5',
+        'light-on-background': '#1F1A19',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#1F1A19',
+        'light-surface-container-low': '#FFF8F6',
+        'light-surface-container': '#F3EFED',
+        'light-surface-container-high': '#EAE4E1',
+        'light-on-surface-variant': '#5B403D',
+        'light-outline': '#8F6F6C',
+        'light-outline-variant': '#E4BEB9',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '20px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Noto Sans Devanagari"', 'sans-serif'],
+        'body': ['"Noto Sans Devanagari"', 'sans-serif'],
+        'label': ['"Noto Sans Devanagari"', 'sans-serif'],
+        'mono': ['"PT Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'headline-sm': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;family=PT+Mono:wght@400;700&amp;family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-screen w-full max-w-[390px] mx-auto bg-light-background flex flex-col pb-gutter-xl relative">
+
+    <!-- CONTEXTUAL HEADER -->
+    <header class="sticky top-0 z-30 bg-crimson-red bg-gradient-to-r from-crimson-red to-light-secondary text-on-crimson-red shadow-md">
+      <div class="px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0 flex-1">
+          <a data-component-id="button-icon" data-component-type="button" data-component-variant="icon" href="../owner-dashboard/OwnerDashboard.html" aria-label="Back to Owner Dashboard" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface/20 text-on-crimson-red hover:bg-light-surface/30 transition-colors duration-state-change ease-state-change shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+          </a>
+          <div class="min-w-0">
+            <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-crimson-red leading-tight truncate" data-hi="फोटो गैलरी (Gallery)" data-en="Photo Gallery">
+              फोटो गैलरी (Gallery)
+            </h1>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-crimson-red/90 truncate" data-hi="फोटो सेव करें व WhatsApp शेयर करें" data-en="Save &amp; Share Photos on WhatsApp">
+              फोटो सेव करें व WhatsApp शेयर करें
+            </p>
+          </div>
+        </div>
+
+        <button id="lang-toggle" type="button" aria-label="Toggle Hindi and English language" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface text-crimson-red shadow-sm hover:bg-crimson-container transition-colors duration-state-change ease-state-change shrink-0">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-crimson-red whitespace-nowrap">हिंदी / EN</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="px-page-margin pt-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- ADD / SAVE PHOTO CARD -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full bg-light-surface text-light-on-surface rounded-xl shadow-md border border-light-outline-variant/40 p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[20px] text-crimson-red" aria-hidden="true">add_a_photo</span>
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface" data-hi="नया फोटो सेव करें (Save Photo)" data-en="Save New Photo">
+              नया फोटो सेव करें (Save Photo)
+            </h2>
+          </div>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-crimson-container text-on-crimson-container shrink-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-crimson-container">Admin</span>
+          </span>
+        </header>
+
+        <form id="save-photo-form" class="flex flex-col gap-gutter-sm">
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <label class="w-full flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface" data-hi="फोटो शीर्षक (Caption)" data-en="Photo Caption">फोटो शीर्षक (Caption)</span>
+              <input id="photo-caption" type="text" required placeholder="जैसे: नई आटा चक्की" class="w-full px-gutter-sm py-gutter-sm rounded-md bg-light-surface text-light-on-surface border border-light-outline-variant focus:border-crimson-red focus:ring-1 focus:ring-crimson-red font-body text-body-md placeholder:text-light-outline">
+            </label>
+
+            <label class="w-full flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface" data-hi="श्रेणी (Category)" data-en="Category">श्रेणी (Category)</span>
+              <select id="photo-category" class="w-full px-gutter-sm py-gutter-sm rounded-md bg-light-surface text-light-on-surface border border-light-outline-variant focus:border-crimson-red focus:ring-1 focus:ring-crimson-red font-body text-body-md">
+                <option value="chakki">Aata Chakki</option>
+                <option value="bus">Sleeper Bus</option>
+                <option value="showroom">Showroom &amp; QR</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="w-full flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface" data-hi="फोटो चुनें (Choose Photo)" data-en="Select Photo">फोटो चुनें (Choose Photo)</span>
+            <input id="photo-file" type="file" accept="image/*" required class="w-full font-body text-body-sm text-light-on-surface-variant">
+          </label>
+
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md bg-crimson-red text-on-crimson-red shadow-sm hover:opacity-95 transition-opacity duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">save</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-crimson-red" data-hi="गैलरी में सेव करें / Save to Gallery" data-en="Save to Gallery">गैलरी में सेव करें / Save to Gallery</span>
+          </button>
+        </form>
+      </article>
+
+      <!-- CATEGORY FILTER CHIPS -->
+      <section aria-label="Filter Gallery Photos" class="flex flex-wrap gap-gutter-xs">
+        <button type="button" data-filter="all" class="gallery-filter px-gutter-md py-gutter-xs rounded-full bg-crimson-red text-on-crimson-red shadow-sm transition-colors duration-state-change">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">All Photos</span>
+        </button>
+        <button type="button" data-filter="chakki" class="gallery-filter px-gutter-md py-gutter-xs rounded-full bg-light-surface text-light-on-surface border border-light-outline-variant transition-colors duration-state-change">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Aata Chakki</span>
+        </button>
+        <button type="button" data-filter="bus" class="gallery-filter px-gutter-md py-gutter-xs rounded-full bg-light-surface text-light-on-surface border border-light-outline-variant transition-colors duration-state-change">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Sleeper Bus</span>
+        </button>
+        <button type="button" data-filter="showroom" class="gallery-filter px-gutter-md py-gutter-xs rounded-full bg-light-surface text-light-on-surface border border-light-outline-variant transition-colors duration-state-change">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Showroom &amp; QR</span>
+        </button>
+      </section>
+
+      <!-- 2-COLUMN PHOTO GALLERY GRID -->
+      <section aria-label="Saved Photos" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface" data-hi="सेव किए गए फोटो (Saved Photos)" data-en="Saved Photos">
+            सेव किए गए फोटो (Saved Photos)
+          </h2>
+          <span id="photo-count" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">6 Photos</span>
+        </div>
+
+        <div id="gallery-grid" class="grid grid-cols-2 gap-gutter-md items-stretch">
+          <!-- Photo 1 -->
+          <article data-category="chakki" class="gallery-card bg-light-surface rounded-xl shadow-sm border border-light-outline-variant/50 overflow-hidden flex flex-col h-full">
+            <button type="button" data-preview-src="../../images/chakki_7kg_croma.jpg" data-preview-title="7 kg Talky आटा चक्की (Croma+)" class="preview-trigger w-full h-36 bg-light-surface-container-low overflow-hidden block">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCzPQwTMagKibQA1hq02CHNUiECLh3gU5s43eHamspnGYjUK5A7HSLLA0oA-gVcmIGQ9ePhQBDMlGIB85SdZAd0haWs0xqJd6utzd6g3W95i4Rhz7oJ3fzrWrTnsPRSXWm3M4a2ZTsnuKfh9SF4_Ve9Wt06H-l5IuiUOKFQRPlIIemnZntoZUMqi1NM16qLg9zkR_qObw7n8xWvsE56_fsBXesRf9BiqgXrepr1E-yN0VThQaG6iXhDxNw" alt="7 kg Talky आटा चक्की (Croma+)" class="w-full h-full object-cover" data-stitch-original-src="6fd4ba3a36405a58===../../images/chakki_7kg_croma.jpg">
+            </button>
+            <div class="p-gutter-sm flex flex-col justify-between flex-1 gap-gutter-sm">
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface text-pretty">7 kg Talky आटा चक्की (Croma+)</p>
+              <button type="button" data-share-title="साँवरिया 7 kg Talky आटा चक्की (Croma+) — 5 साल मोटर वारंटी व फ्री गांव डिलीवरी।" class="share-photo-btn w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-md bg-whatsapp text-on-whatsapp shadow-sm hover:opacity-95">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">share</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-whatsapp">WhatsApp</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Photo 2 -->
+          <article data-category="chakki" class="gallery-card bg-light-surface rounded-xl shadow-sm border border-light-outline-variant/50 overflow-hidden flex flex-col h-full">
+            <button type="button" data-preview-src="../../images/chakki_2hp_ss.jpg" data-preview-title="2 HP स्टेनलेस स्टील चक्की" class="preview-trigger w-full h-36 bg-light-surface-container-low overflow-hidden block">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBh7mvCCIP4oxiNnkTL2f9o-lxUzxe3sNCsCLSOxEc8JCOuQoZgoefxpQMosSruADROiVIgGSP3K-riLaycb02CmQHCILYZd2OvVslOCNUKv3aBiA16RmecfdBaakdz5NKoCPYXS8x5IjbHQAvNfz3SuiTScvhKsPBDySXpRMzUTQ-eYWguPEqrImxM4HHkFsJDqlGt1cTaj0w9T9HUCk2Zdx4hEDNzOsVvY4LQzSsjNaWU0F7Zuw" alt="2 HP स्टेनलेस स्टील चक्की" class="w-full h-full object-cover" data-stitch-original-src="d0b1c8d9a9fbeb17===../../images/chakki_2hp_ss.jpg">
+            </button>
+            <div class="p-gutter-sm flex flex-col justify-between flex-1 gap-gutter-sm">
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface text-pretty">2 HP स्टेनलेस स्टील आटा चक्की</p>
+              <button type="button" data-share-title="साँवरिया 2 HP स्टेनलेस स्टील आटा चक्की — 100% कॉपर वाइंडिंग व ऑटोमैटिक।" class="share-photo-btn w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-md bg-whatsapp text-on-whatsapp shadow-sm hover:opacity-95">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">share</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-whatsapp">WhatsApp</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Photo 3 -->
+          <article data-category="bus" class="gallery-card bg-light-surface rounded-xl shadow-sm border border-light-outline-variant/50 overflow-hidden flex flex-col h-full">
+            <button type="button" data-preview-src="../../images/hero_sleeper_bus.jpg" data-preview-title="Sanwariya Travels Sleeper Bus" class="preview-trigger w-full h-36 bg-light-surface-container-low overflow-hidden block">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBxNEX6JqBXQGrh7qQOdSKF4iSEsrpCafegmWdy5FZn7iRPXCfHh1cPmSD81ysCUo1v2TxoV2qVrYmNjf7B7Zrqo58Vftj-17L3lXwzVuSLXkP8BgWXxOpPiVV7sERwhYuIvpxIzg3fz0TMUfaSMjpfTQjvUAsRQAt_gJRby5Huko9jXRALGH7bj7GKylE6ZOilBQ9ml_ugXN4NZOLvfmz7Ary6aK-QiSpZxFIrPPZl53oZlFwW7-aQxwU" alt="Sanwariya Travels Sleeper Bus" class="w-full h-full object-cover" data-stitch-original-src="bfe129db0d487057===../../images/hero_sleeper_bus.jpg">
+            </button>
+            <div class="p-gutter-sm flex flex-col justify-between flex-1 gap-gutter-sm">
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface text-pretty">Sanwariya Sleeper Bus Poster</p>
+              <button type="button" data-share-title="साँवरिया / आशापुरा ट्रैवल्स — सागवाड़ा से मुंबई, अहमदाबाद, सूरत, इंदौर, राजकोट व जयपुर दैनिक स्लीपर बस सेवा।" class="share-photo-btn w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-md bg-whatsapp text-on-whatsapp shadow-sm hover:opacity-95">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">share</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-whatsapp">WhatsApp</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Photo 4 -->
+          <article data-category="showroom" class="gallery-card bg-light-surface rounded-xl shadow-sm border border-light-outline-variant/50 overflow-hidden flex flex-col h-full">
+            <button type="button" data-preview-src="../../images/hero_storefront.jpg" data-preview-title="Sanwariya Enterprises Showroom" class="preview-trigger w-full h-36 bg-light-surface-container-low overflow-hidden block">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBgkYVW0rqSGMlaXMxhzdiWSvSChfxAIX-aGgRSXP4mxSqYFbvhtoTpIM2QR6TydoicluhkX1tRE8f4FbvYTQl3GtsCPKW_QzueSkPB_s1wecOJl7ZvIBXY7S9LiwQWklxsyafWxyURhJ-mhclObe-ZEW0KhDK1mpPHe0ZxsyQPayTsV2QXMZ4VeEi_t-ZlxpzvudyuCe3UAgvJibUGHcQyiKU3nffPsAucWzFXw46XmP7bGEnKdGSh" alt="Sanwariya Enterprises Showroom" class="w-full h-full object-cover" data-stitch-original-src="72885fb5ec5dfa9c===../../images/hero_storefront.jpg">
+            </button>
+            <div class="p-gutter-sm flex flex-col justify-between flex-1 gap-gutter-sm">
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface text-pretty">नयागांव • सागवाड़ा शोरूम</p>
+              <button type="button" data-share-title="साँवरिया ग्रुप शोरूम — नयागांव (आसपुर) • सागवाड़ा। संपर्क: 9512845002" class="share-photo-btn w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-md bg-whatsapp text-on-whatsapp shadow-sm hover:opacity-95">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">share</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-whatsapp">WhatsApp</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Photo 5 -->
+          <article data-category="chakki" class="gallery-card bg-light-surface rounded-xl shadow-sm border border-light-outline-variant/50 overflow-hidden flex flex-col h-full">
+            <button type="button" data-preview-src="../../images/pulverizer_commercial.jpg" data-preview-title="कमर्शियल पल्वराइज़र (Pulverizer)" class="preview-trigger w-full h-36 bg-light-surface-container-low overflow-hidden block">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrADR-Zevj7Ly9eP1UMXvb4Sn7dWsdjmkynvPJboLaXOsfrs-o8mKrVejxSkyXSmWZhKcQqK9yyinNVYCRp7hI-7kiawf04WO7m6qJW6rb7U2IUd2za-V-KNPi8vwr5qPX0hpJujipaD_NjIgLWyoq4CA3PbymdWva9dmXguckJa5gkCd6zGrIlTfrfTX6dfcld-_y61nUYoexW5AM9ppuG9dZl9zgkimruVFWDmiwol_0FdsYXtIJ4WjyuOIWFn" alt="कमर्शियल पल्वराइज़र" class="w-full h-full object-cover" data-stitch-original-src="016e86d9ef4fa019===../../images/pulverizer_commercial.jpg">
+            </button>
+            <div class="p-gutter-sm flex flex-col justify-between flex-1 gap-gutter-sm">
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface text-pretty">कमर्शियल पल्वराइज़र (Pulverizer)</p>
+              <button type="button" data-share-title="साँवरिया कमर्शियल पल्वराइज़र — मसाला व अनाज पिसाई की हैवी ड्यूटी मशीन।" class="share-photo-btn w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-md bg-whatsapp text-on-whatsapp shadow-sm hover:opacity-95">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">share</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-whatsapp">WhatsApp</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Photo 6 -->
+          <article data-category="showroom" class="gallery-card bg-light-surface rounded-xl shadow-sm border border-light-outline-variant/50 overflow-hidden flex flex-col h-full">
+            <button type="button" data-preview-src="../../images/upi_qr_code.jpg" data-preview-title="Sanwariya Group UPI QR Code" class="preview-trigger w-full h-36 bg-light-surface-container-low overflow-hidden block">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDTkW1kov7my03QwAYaQPOZUV6ukPXFewEp7zRjfxz7QW23TCPTQM8RGZqo1-CPhHRSCf83vzcb1A738wOfaJE9FsR_mN_TjMv5sW4VzKLBbGToZlHYINXZTUXRlAgGVMRIfaYnaTSMuMybjLLE8TVDnHaXkucdyNYWy7uNwDEZWkNFcIpunG8Vpl-mWSf15Y0t9VdpncqUXmDUL2N6uvYuYAh7bLRef0G4WufnrDF1hmZb5oQ" alt="UPI Payment QR Code" class="w-full h-full object-cover" data-stitch-original-src="e7c4533aa8648cbc===../../images/upi_qr_code.jpg">
+            </button>
+            <div class="p-gutter-sm flex flex-col justify-between flex-1 gap-gutter-sm">
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface text-pretty">UPI पेमेंट QR कोड</p>
+              <button type="button" data-share-title="साँवरिया ग्रुप पेमेंट UPI ID: sanwariyagroup@okaxis" class="share-photo-btn w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-md bg-whatsapp text-on-whatsapp shadow-sm hover:opacity-95">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">share</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-whatsapp">WhatsApp</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FULL PHOTO PREVIEW MODAL -->
+    <div id="photo-preview-modal" hidden role="dialog" aria-modal="true" aria-labelledby="preview-modal-title" class="fixed inset-0 z-50 bg-light-on-surface/80 flex items-center justify-center p-page-margin">
+      <div class="w-full max-w-[358px] bg-light-surface rounded-xl overflow-hidden shadow-xl flex flex-col">
+        <header class="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm border-b border-light-outline-variant/40">
+          <h3 id="preview-modal-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface truncate">Photo Preview</h3>
+          <button id="close-preview-modal" type="button" aria-label="Close photo preview" class="p-gutter-xs rounded-full bg-light-surface-container text-light-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </header>
+        <div class="w-full bg-light-surface-container-low">
+          <img id="preview-modal-img" src alt class="w-full max-h-[360px] object-contain">
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var galleryGrid = document.getElementById('gallery-grid');
+      var photoCountEl = document.getElementById('photo-count');
+      var totalPhotos = 6;
+
+      // Filter Chips
+      var filterBtns = document.querySelectorAll('.gallery-filter');
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var selected = btn.getAttribute('data-filter');
+          filterBtns.forEach(function (b) {
+            b.classList.remove('bg-crimson-red', 'text-on-crimson-red', 'shadow-sm');
+            b.classList.add('bg-light-surface', 'text-light-on-surface', 'border', 'border-light-outline-variant');
+          });
+          btn.classList.remove('bg-light-surface', 'text-light-on-surface', 'border', 'border-light-outline-variant');
+          btn.classList.add('bg-crimson-red', 'text-on-crimson-red', 'shadow-sm');
+
+          document.querySelectorAll('.gallery-card').forEach(function (card) {
+            var cat = card.getAttribute('data-category');
+            if (selected === 'all' || cat === selected) {
+              card.removeAttribute('hidden');
+            } else {
+              card.setAttribute('hidden', '');
+            }
+          });
+        });
+      });
+
+      // Share Photo Helper
+      function attachShareHandler(btn) {
+        btn.addEventListener('click', function () {
+          var text = btn.getAttribute('data-share-title') || 'साँवरिया ग्रुप (Sanwariya Group)';
+          if (navigator.share) {
+            navigator.share({ title: 'Sanwariya Group Photo', text: text, url: window.location.href }).catch(function () {});
+          } else {
+            window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
+          }
+        });
+      }
+      document.querySelectorAll('.share-photo-btn').forEach(attachShareHandler);
+
+      // Preview Modal Helper
+      var previewModal = document.getElementById('photo-preview-modal');
+      var previewImg = document.getElementById('preview-modal-img');
+      var previewTitle = document.getElementById('preview-modal-title');
+      var closePreviewBtn = document.getElementById('close-preview-modal');
+
+      function attachPreviewHandler(trigger) {
+        trigger.addEventListener('click', function () {
+          var src = trigger.getAttribute('data-preview-src');
+          var title = trigger.getAttribute('data-preview-title');
+          if (previewImg) {
+            previewImg.src = src;
+            previewImg.alt = title;
+          }
+          if (previewTitle) previewTitle.textContent = title;
+          if (previewModal) previewModal.removeAttribute('hidden');
+        });
+      }
+      document.querySelectorAll('.preview-trigger').forEach(attachPreviewHandler);
+
+      if (closePreviewBtn && previewModal) {
+        closePreviewBtn.addEventListener('click', function () {
+          previewModal.setAttribute('hidden', '');
+        });
+      }
+
+      // Save New Photo to Gallery
+      var saveForm = document.getElementById('save-photo-form');
+      if (saveForm) {
+        saveForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var caption = document.getElementById('photo-caption').value.trim();
+          var category = document.getElementById('photo-category').value;
+          var fileInput = document.getElementById('photo-file');
+          if (!fileInput || !fileInput.files || !fileInput.files[0]) return;
+
+          var reader = new FileReader();
+          reader.onload = function (ev) {
+            var dataUrl = ev.target && ev.target.result ? ev.target.result : '';
+            if (!dataUrl) return;
+
+            totalPhotos += 1;
+            if (photoCountEl) photoCountEl.textContent = totalPhotos + ' Photos';
+
+            var card = document.createElement('article');
+            card.setAttribute('data-category', category);
+            card.className = 'gallery-card bg-light-surface rounded-xl shadow-sm border border-light-outline-variant/50 overflow-hidden flex flex-col h-full';
+            card.innerHTML =
+              '<button type="button" class="preview-trigger w-full h-36 bg-light-surface-container-low overflow-hidden block">' +
+                '<img src="" alt="" class="w-full h-full object-cover">' +
+              '</button>' +
+              '<div class="p-gutter-sm flex flex-col justify-between flex-1 gap-gutter-sm">' +
+                '<p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface text-pretty"></p>' +
+                '<button type="button" class="share-photo-btn w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-md bg-whatsapp text-on-whatsapp shadow-sm hover:opacity-95">' +
+                  '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">share</span>' +
+                  '<span data-design-text-token="label-sm" class="font-label text-label-sm text-on-whatsapp">WhatsApp</span>' +
+                '</button>' +
+              '</div>';
+
+            var trigger = card.querySelector('.preview-trigger');
+            var img = card.querySelector('img');
+            var titleEl = card.querySelector('p');
+            var shareBtn = card.querySelector('.share-photo-btn');
+
+            img.src = dataUrl;
+            img.alt = caption;
+            titleEl.textContent = caption;
+            trigger.setAttribute('data-preview-src', dataUrl);
+            trigger.setAttribute('data-preview-title', caption);
+            shareBtn.setAttribute('data-share-title', caption + ' — साँवरिया ग्रुप (Sanwariya Group)');
+
+            attachPreviewHandler(trigger);
+            attachShareHandler(shareBtn);
+
+            galleryGrid.insertBefore(card, galleryGrid.firstChild);
+            saveForm.reset();
+          };
+          reader.readAsDataURL(fileInput.files[0]);
+        });
+      }
+
+      // Bilingual Toggle
+      var langToggle = document.getElementById('lang-toggle');
+      var isHindi = true;
+      if (langToggle) {
+        langToggle.addEventListener('click', function () {
+          isHindi = !isHindi;
+          document.querySelectorAll('[data-hi][data-en]').forEach(function (el) {
+            el.textContent = isHindi ? el.getAttribute('data-hi') : el.getAttribute('data-en');
+          });
+        });
+      }
+      // Admin-only Remove Photo
+      if (galleryGrid) {
+        galleryGrid.addEventListener('click', function (e) {
+          var removeBtn = e.target.closest('.remove-photo-btn');
+          if (!removeBtn) return;
+          var card = removeBtn.closest('.gallery-card');
+          if (card) {
+            card.remove();
+            totalPhotos = Math.max(0, totalPhotos - 1);
+            if (photoCountEl) photoCountEl.textContent = totalPhotos + ' Photos';
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

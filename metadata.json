@@ -1,0 +1,8 @@
+{
+  "name": "Sanwariya Group",
+  "description": "Sanwariya Enterprises & Travels — Aata Chakki, Electronics, Daily Sleeper Bus Booking, Owner Khata & Photo Gallery for Nayagaon (Aspur) & Sagwara.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

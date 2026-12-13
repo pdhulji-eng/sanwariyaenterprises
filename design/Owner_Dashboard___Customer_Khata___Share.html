@@ -1,0 +1,717 @@
+<!DOCTYPE html><html lang="hi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Owner Dashboard — साँवरिया ग्रुप (Sanwariya Group)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2f17ccc34abb30b4===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'crimson-red': '#B91C1C',
+        'on-crimson-red': '#FFFFFF',
+        'crimson-container': '#FFEDEA',
+        'on-crimson-container': '#690005',
+        'saffron-amber': '#D97706',
+        'on-saffron-amber': '#2F1500',
+        'amber-container': '#FEF3C7',
+        'on-amber-container': '#4D2600',
+        'whatsapp': '#006D30',
+        'on-whatsapp': '#FFFFFF',
+        'whatsapp-container': '#DCFCE7',
+        'on-whatsapp-container': '#00210A',
+        'light-primary': '#B91C1C',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FFEDEA',
+        'light-on-primary-container': '#690005',
+        'light-secondary': '#904D00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FEF3C7',
+        'light-on-secondary-container': '#4D2600',
+        'light-background': '#F8F7F5',
+        'light-on-background': '#1F1A19',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#1F1A19',
+        'light-surface-container-low': '#FFF8F6',
+        'light-surface-container': '#F3EFED',
+        'light-surface-container-high': '#EAE4E1',
+        'light-on-surface-variant': '#5B403D',
+        'light-outline': '#8F6F6C',
+        'light-outline-variant': '#E4BEB9',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '20px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Noto Sans Devanagari"', 'sans-serif'],
+        'body': ['"Noto Sans Devanagari"', 'sans-serif'],
+        'label': ['"Noto Sans Devanagari"', 'sans-serif'],
+        'mono': ['"PT Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'headline-sm': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;family=PT+Mono:wght@400;700&amp;family=Poppins:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-screen w-full max-w-[390px] mx-auto bg-light-background flex flex-col pb-gutter-xl relative">
+
+    <!-- OWNER HEADER -->
+    <header class="sticky top-0 z-30 bg-crimson-red bg-gradient-to-r from-crimson-red to-light-secondary text-on-crimson-red shadow-md">
+      <div class="px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+        <div class="min-w-0 flex-1">
+          <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-crimson-red leading-tight truncate" data-hi="ओनर डैशबोर्ड (Owner Khata)" data-en="Owner Dashboard">
+            ओनर डैशबोर्ड (Owner Khata)
+          </h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-crimson-red/90 truncate" data-hi="साँवरिया ग्रुप • ग्राहक व पेमेंट मैनेजर" data-en="Sanwariya Group • Customer &amp; Payment Manager">
+            साँवरिया ग्रुप • ग्राहक व पेमेंट मैनेजर
+          </p>
+        </div>
+
+        <div class="flex items-center gap-gutter-xs shrink-0">
+          <button id="lang-toggle" type="button" aria-label="Toggle Hindi and English language" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface text-crimson-red shadow-sm hover:bg-crimson-container transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-crimson-red whitespace-nowrap">हिंदी / EN</span>
+          </button>
+
+          <a data-component-id="button-icon" data-component-type="button" data-component-variant="icon" href="../photo-gallery/PhotoGallery.html" aria-label="Open Photo Gallery" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface/20 text-on-crimson-red hover:bg-light-surface/30 transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">photo_library</span>
+          </a>
+
+          <a data-component-id="button-icon" data-component-type="button" data-component-variant="icon" href="../owner-login/OwnerLogin.html" aria-label="Logout" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface/20 text-on-crimson-red hover:bg-light-surface/30 transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="px-page-margin pt-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- SUMMARY METRICS -->
+      <section aria-label="Payment Summary" class="grid grid-cols-2 gap-gutter-sm">
+        <div class="bg-light-surface rounded-xl shadow-sm border border-light-outline-variant/40 p-gutter-md flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant" data-hi="कुल प्राप्त (Received)" data-en="Total Received">कुल प्राप्त (Received)</span>
+          <span id="summary-received" data-design-text-token="headline-md" class="font-headline text-headline-md text-whatsapp tabular-nums">₹42,500</span>
+        </div>
+        <div class="bg-light-surface rounded-xl shadow-sm border border-light-outline-variant/40 p-gutter-md flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant" data-hi="कुल बकाया (Pending)" data-en="Total Pending">कुल बकाया (Pending)</span>
+          <span id="summary-pending" data-design-text-token="headline-md" class="font-headline text-headline-md text-crimson-red tabular-nums">₹11,200</span>
+        </div>
+      </section>
+
+      <!-- APP SHARE CARD -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full bg-amber-container text-on-amber-container rounded-xl shadow-sm border border-saffron-amber/30 p-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="min-w-0 flex-1">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-amber-container" data-hi="ग्राहकों के साथ ऐप शेयर करें" data-en="Share App with Customers">
+            ग्राहकों के साथ ऐप शेयर करें
+          </h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-amber-container/90" data-hi="WhatsApp पर लिंक भेजें" data-en="Send app link on WhatsApp">
+            WhatsApp पर लिंक भेजें
+          </p>
+        </div>
+        <button id="owner-share-app" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-crimson-red text-on-crimson-red shadow-sm hover:opacity-95 shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">share</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-crimson-red">Share App</span>
+        </button>
+      </article>
+
+      <!-- ADMIN ONLY: EDIT / REMOVE APP PRODUCTS -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full bg-light-surface text-light-on-surface rounded-xl shadow-md border border-light-outline-variant/40 p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[20px] text-crimson-red" aria-hidden="true">inventory_2</span>
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface" data-hi="प्रोडक्ट व ऐप कंट्रोल (Admin)" data-en="App Items (Edit / Remove)">
+              प्रोडक्ट व ऐप कंट्रोल (Admin)
+            </h2>
+          </div>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-crimson-container text-on-crimson-container shrink-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-crimson-container">Admin Only</span>
+          </span>
+        </header>
+
+        <div id="admin-product-list" class="flex flex-col divide-y divide-light-outline-variant/40">
+          <!-- Item 1 -->
+          <div class="admin-prod-row py-gutter-sm flex items-center justify-between gap-gutter-sm" data-pid="prod-1">
+            <div class="min-w-0 flex-1">
+              <p class="admin-prod-title font-label text-label-md text-light-on-surface truncate">साँवरिया 7 kg Talky आटा चक्की (Croma+)</p>
+              <span class="admin-prod-status font-body text-body-sm text-whatsapp">Visible in App</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <button type="button" class="admin-edit-prod p-gutter-xs rounded-md bg-light-surface-container text-light-on-surface hover:bg-amber-container" aria-label="Edit product title">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+              </button>
+              <button type="button" class="admin-remove-prod p-gutter-xs rounded-md bg-crimson-container text-on-crimson-container hover:opacity-80" aria-label="Remove product from app">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="admin-prod-row py-gutter-sm flex items-center justify-between gap-gutter-sm" data-pid="prod-2">
+            <div class="min-w-0 flex-1">
+              <p class="admin-prod-title font-label text-label-md text-light-on-surface truncate">साँवरिया 2 HP स्टेनलेस स्टील आटा चक्की</p>
+              <span class="admin-prod-status font-body text-body-sm text-whatsapp">Visible in App</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <button type="button" class="admin-edit-prod p-gutter-xs rounded-md bg-light-surface-container text-light-on-surface hover:bg-amber-container" aria-label="Edit product title">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+              </button>
+              <button type="button" class="admin-remove-prod p-gutter-xs rounded-md bg-crimson-container text-on-crimson-container hover:opacity-80" aria-label="Remove product from app">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="admin-prod-row py-gutter-sm flex items-center justify-between gap-gutter-sm" data-pid="prod-3">
+            <div class="min-w-0 flex-1">
+              <p class="admin-prod-title font-label text-label-md text-light-on-surface truncate">साँवरिया कमर्शियल पल्वराइज़र (Pulverizer)</p>
+              <span class="admin-prod-status font-body text-body-sm text-whatsapp">Visible in App</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <button type="button" class="admin-edit-prod p-gutter-xs rounded-md bg-light-surface-container text-light-on-surface hover:bg-amber-container" aria-label="Edit product title">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+              </button>
+              <button type="button" class="admin-remove-prod p-gutter-xs rounded-md bg-crimson-container text-on-crimson-container hover:opacity-80" aria-label="Remove product from app">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Item 4 -->
+          <div class="admin-prod-row pt-gutter-sm flex items-center justify-between gap-gutter-sm" data-pid="prod-4">
+            <div class="min-w-0 flex-1">
+              <p class="admin-prod-title font-label text-label-md text-light-on-surface truncate">फ्रिज, इनवर्टर बैटरी, LCD और कंप्यूटर</p>
+              <span class="admin-prod-status font-body text-body-sm text-whatsapp">Visible in App</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <button type="button" class="admin-edit-prod p-gutter-xs rounded-md bg-light-surface-container text-light-on-surface hover:bg-amber-container" aria-label="Edit product title">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+              </button>
+              <button type="button" class="admin-remove-prod p-gutter-xs rounded-md bg-crimson-container text-on-crimson-container hover:opacity-80" aria-label="Remove product from app">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ADD CUSTOMER & PAYMENT DETAILS FORM -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full bg-light-surface text-light-on-surface rounded-xl shadow-md border border-light-outline-variant/40 p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[20px] text-crimson-red" aria-hidden="true">person_add</span>
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface" data-hi="नया ग्राहक जोड़ें (Add Customer)" data-en="Add Customer &amp; Payment">
+            नया ग्राहक जोड़ें (Add Customer)
+          </h2>
+        </header>
+
+        <form id="add-customer-form" class="flex flex-col gap-gutter-md">
+          <label class="w-full flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface" data-hi="ग्राहक का नाम (Customer Name)" data-en="Customer Name">ग्राहक का नाम (Customer Name)</span>
+            <input id="cust-name" type="text" required placeholder="जैसे: रमेश पाटीदार (सागवाड़ा)" class="w-full px-gutter-md py-gutter-sm rounded-md bg-light-surface text-light-on-surface border border-light-outline-variant focus:border-crimson-red focus:ring-1 focus:ring-crimson-red font-body text-body-md placeholder:text-light-outline">
+          </label>
+
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <label class="w-full flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface" data-hi="मोबाइल (WhatsApp)" data-en="WhatsApp Mobile">मोबाइल (WhatsApp)</span>
+              <input id="cust-phone" type="tel" inputmode="numeric" required placeholder="98290XXXXX" class="w-full px-gutter-sm py-gutter-sm rounded-md bg-light-surface text-light-on-surface border border-light-outline-variant focus:border-crimson-red focus:ring-1 focus:ring-crimson-red font-mono text-mono-sm tabular-nums placeholder:text-light-outline">
+            </label>
+
+            <label class="w-full flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface" data-hi="प्रोडक्ट / बस" data-en="Item / Service">प्रोडक्ट / बस</span>
+              <input id="cust-item" type="text" required placeholder="7 kg आटा चक्की" class="w-full px-gutter-sm py-gutter-sm rounded-md bg-light-surface text-light-on-surface border border-light-outline-variant focus:border-crimson-red focus:ring-1 focus:ring-crimson-red font-body text-body-md placeholder:text-light-outline">
+            </label>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <label class="w-full flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface" data-hi="कुल राशि (Total ₹)" data-en="Total Amount (₹)">कुल राशि (Total ₹)</span>
+              <input id="cust-total" type="number" min="0" required placeholder="16500" class="w-full px-gutter-sm py-gutter-sm rounded-md bg-light-surface text-light-on-surface border border-light-outline-variant focus:border-crimson-red focus:ring-1 focus:ring-crimson-red font-mono text-mono-sm tabular-nums placeholder:text-light-outline">
+            </label>
+
+            <label class="w-full flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface" data-hi="प्राप्त राशि (Received ₹)" data-en="Received (₹)">प्राप्त राशि (Received ₹)</span>
+              <input id="cust-received" type="number" min="0" required placeholder="12000" class="w-full px-gutter-sm py-gutter-sm rounded-md bg-light-surface text-light-on-surface border border-light-outline-variant focus:border-crimson-red focus:ring-1 focus:ring-crimson-red font-mono text-mono-sm tabular-nums placeholder:text-light-outline">
+            </label>
+          </div>
+
+          <div class="bg-light-surface-container-low rounded-md px-gutter-md py-gutter-sm flex items-center justify-between">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant" data-hi="बकाया राशि (Auto Pending):" data-en="Pending Balance:">बकाया राशि (Auto Pending):</span>
+            <span id="calc-pending" data-design-text-token="title-md" class="font-title text-title-md text-crimson-red tabular-nums">₹0</span>
+          </div>
+
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md bg-crimson-red text-on-crimson-red shadow-sm hover:opacity-95 transition-opacity duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">save</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-crimson-red" data-hi="ग्राहक सेव करें / Save Customer" data-en="Save Customer Entry">ग्राहक सेव करें / Save Customer</span>
+          </button>
+        </form>
+      </article>
+
+      <!-- CUSTOMER PAYMENT LIST & WHATSAPP NOTIFICATIONS -->
+      <section aria-label="Customer Payment List" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface" data-hi="ग्राहक खाता व नोटिफिकेशन" data-en="Customer Ledger &amp; Alerts">
+            ग्राहक खाता व नोटिफिकेशन
+          </h2>
+          <span id="customer-count" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">3 Customers</span>
+        </div>
+
+        <div id="customer-list" class="flex flex-col gap-gutter-md">
+          <!-- Customer 1 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full bg-light-surface text-light-on-surface rounded-xl shadow-sm border border-light-outline-variant/50 p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">महेश शर्मा (नयागांव)</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">7 kg Talky आटा चक्की (Croma+) • 9829012345</p>
+              </div>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-crimson-container text-on-crimson-container shrink-0">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-crimson-container">Pending</span>
+              </span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-gutter-xs bg-light-surface-container-low rounded-lg p-gutter-sm text-center">
+              <div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block">Total</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">₹16,500</span>
+              </div>
+              <div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block">Received</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-whatsapp tabular-nums">₹11,500</span>
+              </div>
+              <div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block">Pending</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-crimson-red tabular-nums">₹5,000</span>
+              </div>
+            </div>
+
+            <a data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" href="https://wa.me/919829012345?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20%E0%A4%AE%E0%A4%B9%E0%A5%87%E0%A4%B6%20%E0%A4%B6%E0%A4%B0%E0%A5%8D%E0%A4%AE%E0%A4%BE%2C%20%E0%A4%B8%E0%A4%BE%E0%A4%81%E0%A4%B5%E0%A4%B0%E0%A4%BF%E0%A4%AF%E0%A4%BE%20%E0%A4%97%E0%A5%8D%E0%A4%B0%E0%A5%81%E0%A4%AA%20%E0%A4%95%E0%A5%80%20%E0%A4%93%E0%A4%B0%20%E0%A4%B8%E0%A5%87%207%20kg%20%E0%A4%86%E0%A4%9F%E0%A4%BE%20%E0%A4%9A%E0%A4%95%E0%A5%8D%E0%A4%95%E0%A5%80%20%E0%A4%95%E0%A4%BE%20%E0%A4%AA%E0%A5%87%E0%A4%AE%E0%A5%87%E0%A4%82%E0%A4%9F%20%E0%A4%B5%E0%A4%BF%E0%A4%B5%E0%A4%B0%E0%A4%A3%3A%20%E0%A4%95%E0%A5%81%E0%A4%B2%20%E2%82%B916%2C500%2C%20%E0%A4%9C%E0%A4%AE%E0%A4%BE%20%E2%82%B911%2C500%2C%20%E0%A4%AC%E0%A4%95%E0%A4%BE%E0%A4%AF%E0%A4%BE%20%E2%82%B95%2C000%E0%A5%A4" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-whatsapp text-on-whatsapp shadow-sm hover:opacity-95 transition-opacity duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications_active</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-whatsapp">Send Notification on WhatsApp</span>
+            </a>
+          </article>
+
+          <!-- Customer 2 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full bg-light-surface text-light-on-surface rounded-xl shadow-sm border border-light-outline-variant/50 p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">कमलेश पाटीदार (आसपुर)</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">2 HP स्टेनलेस स्टील चक्की • 9414056789</p>
+              </div>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-crimson-container text-on-crimson-container shrink-0">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-crimson-container">Pending</span>
+              </span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-gutter-xs bg-light-surface-container-low rounded-lg p-gutter-sm text-center">
+              <div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block">Total</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">₹24,200</span>
+              </div>
+              <div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block">Received</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-whatsapp tabular-nums">₹18,000</span>
+              </div>
+              <div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block">Pending</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-crimson-red tabular-nums">₹6,200</span>
+              </div>
+            </div>
+
+            <a data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" href="https://wa.me/919414056789?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20%E0%A4%95%E0%A4%AE%E0%A4%B2%E0%A5%87%E0%A4%B6%20%E0%A4%AA%E0%A4%BE%E0%A4%9F%E0%A5%80%E0%A4%A6%E0%A4%BE%E0%A4%B0%2C%20%E0%A4%B8%E0%A4%BE%E0%A4%81%E0%A4%B5%E0%A4%B0%E0%A4%BF%E0%A4%AF%E0%A4%BE%20%E0%A4%97%E0%A5%8D%E0%A4%B0%E0%A5%81%E0%A4%AA%20%E0%A4%95%E0%A5%80%20%E0%A4%93%E0%A4%B0%20%E0%A4%B8%E0%A5%87%202%20HP%20%E0%A4%9A%E0%A4%95%E0%A5%8D%E0%A4%95%E0%A5%80%20%E0%A4%AA%E0%A5%87%E0%A4%AE%E0%A5%87%E0%A4%82%E0%A4%9F%3A%20%E0%A4%95%E0%A5%81%E0%A4%B2%20%E2%82%B924%2C200%2C%20%E0%A4%9C%E0%A4%AE%E0%A4%BE%20%E2%82%B918%2C000%2C%20%E0%A4%AC%E0%A4%95%E0%A4%BE%E0%A4%AF%E0%A4%BE%20%E2%82%B96%2C200%E0%A5%A4" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-whatsapp text-on-whatsapp shadow-sm hover:opacity-95 transition-opacity duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications_active</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-whatsapp">Send Notification on WhatsApp</span>
+            </a>
+          </article>
+
+          <!-- Customer 3 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full bg-light-surface text-light-on-surface rounded-xl shadow-sm border border-light-outline-variant/50 p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">अशोक जैन (सागवाड़ा)</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Sagwara → Mumbai (2 Seats) • 9928111222</p>
+              </div>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-whatsapp-container text-on-whatsapp-container shrink-0">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-whatsapp-container">Paid</span>
+              </span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-gutter-xs bg-light-surface-container-low rounded-lg p-gutter-sm text-center">
+              <div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block">Total</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">₹13,000</span>
+              </div>
+              <div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block">Received</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-whatsapp tabular-nums">₹13,000</span>
+              </div>
+              <div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block">Pending</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">₹0</span>
+              </div>
+            </div>
+
+            <a data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" href="https://wa.me/919928111222?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20%E0%A4%85%E0%A4%B6%E0%A5%8B%E0%A4%95%20%E0%A4%9C%E0%A5%88%E0%A4%A8%2C%20%E0%A4%B8%E0%A4%BE%E0%A4%81%E0%A4%B5%E0%A4%B0%E0%A4%BF%E0%A4%AF%E0%A4%BE%20%E0%A4%97%E0%A5%8D%E0%A4%B0%E0%A5%81%E0%A4%AA%20%E0%A4%95%E0%A5%80%20%E0%A4%93%E0%A4%B0%20%E0%A4%B8%E0%A5%87%20%E0%A4%AA%E0%A5%82%E0%A4%B0%E0%A4%BE%20%E0%A4%AA%E0%A5%87%E0%A4%AE%E0%A5%87%E0%A4%82%E0%A4%9F%20%E2%82%B913%2C000%20%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%BE%E0%A4%AA%E0%A5%8D%E0%A4%A4%20%E0%A4%B9%E0%A5%8B%20%E0%A4%97%E0%A4%AF%E0%A4%BE%20%E0%A4%B9%E0%A5%88%E0%A5%A4%20%E0%A4%A7%E0%A4%A8%E0%A5%8D%E0%A4%AF%E0%A4%B5%E0%A4%BE%E0%A4%A6!" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-whatsapp text-on-whatsapp shadow-sm hover:opacity-95 transition-opacity duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications_active</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-whatsapp">Send Receipt on WhatsApp</span>
+            </a>
+          </article>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var totalInput = document.getElementById('cust-total');
+      var receivedInput = document.getElementById('cust-received');
+      var calcPendingEl = document.getElementById('calc-pending');
+      var summaryReceivedEl = document.getElementById('summary-received');
+      var summaryPendingEl = document.getElementById('summary-pending');
+      var customerCountEl = document.getElementById('customer-count');
+      var customerList = document.getElementById('customer-list');
+      var addForm = document.getElementById('add-customer-form');
+
+      var totalReceivedSum = 42500;
+      var totalPendingSum = 11200;
+      var totalCustomers = 3;
+
+      function updateCalcPending() {
+        var t = parseInt(totalInput.value || '0', 10);
+        var r = parseInt(receivedInput.value || '0', 10);
+        var p = Math.max(0, t - r);
+        calcPendingEl.textContent = '₹' + p.toLocaleString('en-IN');
+      }
+
+      if (totalInput && receivedInput) {
+        totalInput.addEventListener('input', updateCalcPending);
+        receivedInput.addEventListener('input', updateCalcPending);
+      }
+
+      if (addForm) {
+        addForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var name = document.getElementById('cust-name').value.trim();
+          var phone = document.getElementById('cust-phone').value.trim();
+          var item = document.getElementById('cust-item').value.trim();
+          var total = parseInt(totalInput.value || '0', 10);
+          var received = parseInt(receivedInput.value || '0', 10);
+          var pending = Math.max(0, total - received);
+
+          totalReceivedSum += received;
+          totalPendingSum += pending;
+          totalCustomers += 1;
+
+          summaryReceivedEl.textContent = '₹' + totalReceivedSum.toLocaleString('en-IN');
+          summaryPendingEl.textContent = '₹' + totalPendingSum.toLocaleString('en-IN');
+          customerCountEl.textContent = totalCustomers + ' Customers';
+
+          var waMsg = 'नमस्ते ' + name + ', साँवरिया ग्रुप की ओर से ' + item + ' का पेमेंट विवरण: कुल ₹' +
+                      total.toLocaleString('en-IN') + ', जमा ₹' + received.toLocaleString('en-IN') +
+                      ', बकाया ₹' + pending.toLocaleString('en-IN') + '।';
+          var waHref = 'https://wa.me/91' + phone.replace(/\D/g, '') + '?text=' + encodeURIComponent(waMsg);
+
+          var badgeClass = pending > 0 ? 'bg-crimson-container text-on-crimson-container' : 'bg-whatsapp-container text-on-whatsapp-container';
+          var badgeLabel = pending > 0 ? 'Pending' : 'Paid';
+          var pendingColor = pending > 0 ? 'text-crimson-red' : 'text-light-on-surface';
+
+          var card = document.createElement('article');
+          card.setAttribute('data-component-id', 'card-action');
+          card.setAttribute('data-component-type', 'card');
+          card.setAttribute('data-component-variant', 'action');
+          card.className = 'w-full bg-light-surface text-light-on-surface rounded-xl shadow-sm border border-light-outline-variant/50 p-gutter-lg flex flex-col gap-gutter-md';
+          card.innerHTML =
+            '<div class="flex items-start justify-between gap-gutter-sm">' +
+              '<div>' +
+                '<h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface"></h3>' +
+                '<p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant"></p>' +
+              '</div>' +
+              '<span class="px-gutter-sm py-gutter-xs rounded-full ' + badgeClass + ' shrink-0">' +
+                '<span data-design-text-token="label-sm" class="font-label text-label-sm">' + badgeLabel + '</span>' +
+              '</span>' +
+            '</div>' +
+            '<div class="grid grid-cols-3 gap-gutter-xs bg-light-surface-container-low rounded-lg p-gutter-sm text-center">' +
+              '<div><span class="font-label text-label-sm text-light-on-surface-variant block">Total</span><span class="font-label text-label-md text-light-on-surface tabular-nums">₹' + total.toLocaleString('en-IN') + '</span></div>' +
+              '<div><span class="font-label text-label-sm text-light-on-surface-variant block">Received</span><span class="font-label text-label-md text-whatsapp tabular-nums">₹' + received.toLocaleString('en-IN') + '</span></div>' +
+              '<div><span class="font-label text-label-sm text-light-on-surface-variant block">Pending</span><span class="font-label text-label-md ' + pendingColor + ' tabular-nums">₹' + pending.toLocaleString('en-IN') + '</span></div>' +
+            '</div>' +
+            '<a href="' + waHref + '" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-whatsapp text-on-whatsapp shadow-sm hover:opacity-95">' +
+              '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications_active</span>' +
+              '<span class="font-label text-label-md text-on-whatsapp">Send Notification on WhatsApp</span>' +
+            '</a>';
+
+          card.querySelector('h3').textContent = name;
+          card.querySelector('p').textContent = item + ' • ' + phone;
+
+          customerList.insertBefore(card, customerList.firstChild);
+          addForm.reset();
+          updateCalcPending();
+        });
+      }
+
+      // Share App Action
+      var shareBtn = document.getElementById('owner-share-app');
+      if (shareBtn) {
+        shareBtn.addEventListener('click', function () {
+          var shareText = 'साँवरिया ग्रुप (Sanwariya Enterprises & Travels, Sagwara) - आटा चक्की, इलेक्ट्रॉनिक्स व स्लीपर बस बुकिंग के लिए हमारा ऐप देखें:';
+          if (navigator.share) {
+            navigator.share({ title: 'Sanwariya Group App', text: shareText, url: window.location.href }).catch(function () {});
+          } else {
+            window.open('https://wa.me/?text=' + encodeURIComponent(shareText + ' ' + window.location.href), '_blank');
+          }
+        });
+      }
+
+      // Bilingual Toggle
+      var langToggle = document.getElementById('lang-toggle');
+      var isHindi = true;
+      if (langToggle) {
+        langToggle.addEventListener('click', function () {
+          isHindi = !isHindi;
+          document.querySelectorAll('[data-hi][data-en]').forEach(function (el) {
+            el.textContent = isHindi ? el.getAttribute('data-hi') : el.getAttribute('data-en');
+          });
+        });
+      }
+      // Monthly / Annual Report Tabs
+      var tabMonthly = document.getElementById('tab-monthly');
+      var tabAnnual = document.getElementById('tab-annual');
+      var panelMonthly = document.getElementById('panel-monthly');
+      var panelAnnual = document.getElementById('panel-annual');
+
+      function switchReportTab(activeTab, inactiveTab, activePanel, inactivePanel) {
+        activeTab.setAttribute('aria-selected', 'true');
+        activeTab.classList.remove('text-light-on-surface-variant', 'hover:bg-light-surface-container-high');
+        activeTab.classList.add('bg-crimson-red', 'text-on-crimson-red', 'shadow-sm');
+
+        inactiveTab.setAttribute('aria-selected', 'false');
+        inactiveTab.classList.remove('bg-crimson-red', 'text-on-crimson-red', 'shadow-sm');
+        inactiveTab.classList.add('text-light-on-surface-variant', 'hover:bg-light-surface-container-high');
+
+        activePanel.removeAttribute('hidden');
+        inactivePanel.setAttribute('hidden', '');
+      }
+
+      if (tabMonthly && tabAnnual && panelMonthly && panelAnnual) {
+        tabMonthly.addEventListener('click', function () {
+          switchReportTab(tabMonthly, tabAnnual, panelMonthly, panelAnnual);
+        });
+        tabAnnual.addEventListener('click', function () {
+          switchReportTab(tabAnnual, tabMonthly, panelAnnual, panelMonthly);
+        });
+      }
+      // Bank Details & UPI QR Logic
+      var toggleBankEditBtn = document.getElementById('toggle-bank-edit');
+      var bankViewMode = document.getElementById('bank-view-mode');
+      var bankEditMode = document.getElementById('bank-edit-mode');
+      var qrFileInput = document.getElementById('input-qr-file');
+      var qrPreviewImg = document.getElementById('qr-preview-img');
+      var copyUpiBtn = document.getElementById('copy-upi-btn');
+      var shareBankQrBtn = document.getElementById('share-bank-qr');
+
+      if (toggleBankEditBtn && bankViewMode && bankEditMode) {
+        toggleBankEditBtn.addEventListener('click', function () {
+          var isEditing = !bankEditMode.hasAttribute('hidden');
+          if (isEditing) {
+            bankEditMode.setAttribute('hidden', '');
+            bankViewMode.removeAttribute('hidden');
+          } else {
+            bankViewMode.setAttribute('hidden', '');
+            bankEditMode.removeAttribute('hidden');
+          }
+        });
+
+        bankEditMode.addEventListener('submit', function (e) {
+          e.preventDefault();
+          document.getElementById('display-acc-name').textContent = document.getElementById('input-acc-name').value.trim();
+          document.getElementById('display-bank-name').textContent = document.getElementById('input-bank-name').value.trim();
+          document.getElementById('display-acc-no').textContent = document.getElementById('input-acc-no').value.trim();
+          document.getElementById('display-ifsc').textContent = document.getElementById('input-ifsc').value.trim();
+          document.getElementById('display-upi').textContent = document.getElementById('input-upi').value.trim();
+
+          if (qrFileInput && qrFileInput.files && qrFileInput.files[0]) {
+            var reader = new FileReader();
+            reader.onload = function (ev) {
+              if (qrPreviewImg && ev.target && ev.target.result) {
+                qrPreviewImg.src = ev.target.result;
+              }
+            };
+            reader.readAsDataURL(qrFileInput.files[0]);
+          }
+
+          bankEditMode.setAttribute('hidden', '');
+          bankViewMode.removeAttribute('hidden');
+        });
+      }
+
+      if (copyUpiBtn) {
+        copyUpiBtn.addEventListener('click', function () {
+          var upi = document.getElementById('display-upi').textContent;
+          if (navigator.clipboard) {
+            navigator.clipboard.writeText(upi).catch(function () {});
+          }
+        });
+      }
+
+      if (shareBankQrBtn) {
+        shareBankQrBtn.addEventListener('click', function () {
+          var accName = document.getElementById('display-acc-name').textContent;
+          var bankName = document.getElementById('display-bank-name').textContent;
+          var accNo = document.getElementById('display-acc-no').textContent;
+          var ifsc = document.getElementById('display-ifsc').textContent;
+          var upi = document.getElementById('display-upi').textContent;
+          var msg = 'साँवरिया ग्रुप (Sanwariya Group) पेमेंट विवरण:%0A' +
+                    'Account: ' + encodeURIComponent(accName) + '%0A' +
+                    'Bank: ' + encodeURIComponent(bankName) + '%0A' +
+                    'A/C No: ' + encodeURIComponent(accNo) + '%0A' +
+                    'IFSC: ' + encodeURIComponent(ifsc) + '%0A' +
+                    'UPI ID: ' + encodeURIComponent(upi);
+          window.open('https://wa.me/?text=' + msg, '_blank');
+        });
+      }
+      // Admin-Only Live Offer Save (try/catch for srcdoc safety)
+      var liveOfferForm = document.getElementById('live-offer-form');
+      var liveOfferInput = document.getElementById('live-offer-input');
+      var offerSavedMsg = document.getElementById('offer-saved-msg');
+      try {
+        var savedOffer = localStorage.getItem('sanwariya_live_offer');
+        if (savedOffer && liveOfferInput) {
+          liveOfferInput.value = savedOffer;
+        }
+      } catch (err) {}
+
+      if (liveOfferForm && liveOfferInput && offerSavedMsg) {
+        liveOfferForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          try {
+            localStorage.setItem('sanwariya_live_offer', liveOfferInput.value.trim());
+          } catch (err) {}
+          offerSavedMsg.removeAttribute('hidden');
+          setTimeout(function () { offerSavedMsg.setAttribute('hidden', ''); }, 3000);
+        });
+      }
+      // Admin-Only Product Edit & Remove Logic (try/catch for srcdoc safety)
+      var adminProdState = {};
+      try {
+        var storedProds = localStorage.getItem('sanwariya_products_admin');
+        if (storedProds) adminProdState = JSON.parse(storedProds);
+      } catch (err) {}
+
+      function saveAdminProdState() {
+        try {
+          localStorage.setItem('sanwariya_products_admin', JSON.stringify(adminProdState));
+        } catch (err) {}
+      }
+
+      document.querySelectorAll('.admin-prod-row').forEach(function (row) {
+        var pid = row.getAttribute('data-pid');
+        var titleEl = row.querySelector('.admin-prod-title');
+        var statusEl = row.querySelector('.admin-prod-status');
+        var editBtn = row.querySelector('.admin-edit-prod');
+        var removeBtn = row.querySelector('.admin-remove-prod');
+
+        if (adminProdState[pid]) {
+          if (adminProdState[pid].title && titleEl) titleEl.textContent = adminProdState[pid].title;
+          if (adminProdState[pid].removed && statusEl) {
+            statusEl.textContent = 'Removed from App';
+            statusEl.classList.remove('text-whatsapp');
+            statusEl.classList.add('text-crimson-red');
+          }
+        }
+
+        if (editBtn && titleEl) {
+          editBtn.addEventListener('click', function () {
+            var nextTitle = window.prompt('Edit product title:', titleEl.textContent);
+            if (nextTitle && nextTitle.trim()) {
+              titleEl.textContent = nextTitle.trim();
+              adminProdState[pid] = adminProdState[pid] || {};
+              adminProdState[pid].title = nextTitle.trim();
+              adminProdState[pid].removed = false;
+              if (statusEl) {
+                statusEl.textContent = 'Visible in App';
+                statusEl.classList.remove('text-crimson-red');
+                statusEl.classList.add('text-whatsapp');
+              }
+              saveAdminProdState();
+            }
+          });
+        }
+
+        if (removeBtn && statusEl) {
+          removeBtn.addEventListener('click', function () {
+            adminProdState[pid] = adminProdState[pid] || {};
+            var nextRemoved = !adminProdState[pid].removed;
+            adminProdState[pid].removed = nextRemoved;
+            statusEl.textContent = nextRemoved ? 'Removed from App' : 'Visible in App';
+            statusEl.classList.toggle('text-crimson-red', nextRemoved);
+            statusEl.classList.toggle('text-whatsapp', !nextRemoved);
+            saveAdminProdState();
+          });
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>
