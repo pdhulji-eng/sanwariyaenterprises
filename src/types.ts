@@ -88,6 +88,7 @@ export interface CustomerEntry {
   item: string;
   total: number;
   received: number;
+  createdAt?: string;
 }
 
 export type PhotoCategory = 'chakki' | 'bus' | 'showroom';

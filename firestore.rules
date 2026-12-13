@@ -1,0 +1,186 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Safety Net (Default-Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Global Helpers
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerified() && (
+        request.auth.token.email == 'pdhulji@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidSeatType(seatType) {
+      return seatType is string && seatType in ['upper', 'lower', 'car_seat'];
+    }
+
+    // 3. Entity Validators
+    function isValidStorefront(data) {
+      return data.keys().hasAll(['liveOffer', 'updatedAt'])
+        && data.keys().hasOnly(['liveOffer', 'updatedAt'])
+        && data.liveOffer is string
+        && data.liveOffer.size() >= 1
+        && data.liveOffer.size() <= 400
+        && data.updatedAt is timestamp
+        && data.updatedAt == request.time;
+    }
+
+    function isValidBankDetails(data) {
+      return data.keys().hasAll(['accountName', 'bankName', 'accountNo', 'ifsc', 'upiId', 'qrImageUrl', 'updatedAt'])
+        && data.keys().hasOnly(['accountName', 'bankName', 'accountNo', 'ifsc', 'upiId', 'qrImageUrl', 'updatedAt'])
+        && data.accountName is string && data.accountName.size() >= 1 && data.accountName.size() <= 120
+        && data.bankName is string && data.bankName.size() >= 1 && data.bankName.size() <= 120
+        && data.accountNo is string && data.accountNo.size() >= 4 && data.accountNo.size() <= 40
+        && data.ifsc is string && data.ifsc.size() >= 4 && data.ifsc.size() <= 20
+        && data.upiId is string && data.upiId.size() >= 3 && data.upiId.size() <= 100
+        && data.qrImageUrl is string && data.qrImageUrl.size() >= 1 && data.qrImageUrl.size() <= 350000
+        && data.updatedAt is timestamp && data.updatedAt == request.time;
+    }
+
+    function isValidProductOverride(data) {
+      return data.keys().hasAll(['removed', 'updatedAt'])
+        && data.keys().hasOnly(['title', 'removed', 'updatedAt'])
+        && data.removed is bool
+        && (!('title' in data) || (data.title is string && data.title.size() <= 160))
+        && data.updatedAt is timestamp
+        && data.updatedAt == request.time;
+    }
+
+    function isValidGalleryPhoto(data) {
+      return data.keys().hasAll(['caption', 'category', 'imageUrl', 'shareText', 'createdAt'])
+        && data.keys().hasOnly(['caption', 'category', 'imageUrl', 'shareText', 'isCustom', 'createdAt'])
+        && data.caption is string && data.caption.size() >= 1 && data.caption.size() <= 160
+        && data.category is string && data.category in ['chakki', 'bus', 'showroom']
+        && data.imageUrl is string && data.imageUrl.size() >= 1 && data.imageUrl.size() <= 350000
+        && data.shareText is string && data.shareText.size() <= 400
+        && (!('isCustom' in data) || data.isCustom is bool)
+        && data.createdAt is timestamp;
+    }
+
+    function isValidBusBooking(data) {
+      return data.keys().hasAll(['route', 'travelDate', 'seats', 'seatType', 'passengerName', 'phone', 'age', 'ticketPrice', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['route', 'travelDate', 'seats', 'seatType', 'passengerName', 'phone', 'age', 'ticketPrice', 'priceSentAt', 'createdAt', 'updatedAt'])
+        && data.route is string && data.route.size() >= 2 && data.route.size() <= 120
+        && data.travelDate is string && data.travelDate.size() == 10 && data.travelDate.matches('^\\d{4}-\\d{2}-\\d{2}$')
+        && (data.seats is int || data.seats is float) && data.seats >= 1 && data.seats <= 20
+        && isValidSeatType(data.seatType)
+        && data.passengerName is string && data.passengerName.size() >= 1 && data.passengerName.size() <= 120
+        && data.phone is string && data.phone.size() >= 6 && data.phone.size() <= 24
+        && data.age is string && data.age.size() >= 1 && data.age.size() <= 6
+        && (data.ticketPrice is int || data.ticketPrice is float) && data.ticketPrice >= 0 && data.ticketPrice <= 1000000
+        && (!('priceSentAt' in data) || (data.priceSentAt is string && data.priceSentAt.size() <= 40))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp
+        && data.updatedAt == request.time;
+    }
+
+    function isValidCustomer(data) {
+      return data.keys().hasAll(['name', 'phone', 'item', 'total', 'received', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['name', 'phone', 'age', 'seatType', 'item', 'total', 'received', 'createdAt', 'updatedAt'])
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 120
+        && data.phone is string && data.phone.size() <= 24
+        && (!('age' in data) || (data.age is string && data.age.size() <= 6))
+        && (!('seatType' in data) || isValidSeatType(data.seatType))
+        && data.item is string && data.item.size() >= 1 && data.item.size() <= 160
+        && (data.total is int || data.total is float) && data.total >= 0 && data.total <= 100000000
+        && (data.received is int || data.received is float) && data.received >= 0 && data.received <= 100000000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp
+        && data.updatedAt == request.time;
+    }
+
+    // 4. Collection Rules
+    match /settings/storefront {
+      allow get: if true;
+      allow create, update: if isValidStorefront(incoming()) && isAdmin();
+    }
+
+    match /settings/bankDetails {
+      allow get: if isAdmin();
+      allow create, update: if isValidBankDetails(incoming()) && isAdmin();
+    }
+
+    match /productOverrides/{productId} {
+      allow get: if isValidId(productId);
+      allow list: if true;
+      allow create, update: if isValidId(productId)
+        && isValidProductOverride(incoming())
+        && isAdmin();
+      allow delete: if isValidId(productId) && isAdmin();
+    }
+
+    match /galleryPhotos/{photoId} {
+      allow get: if isValidId(photoId);
+      allow list: if true;
+      allow create: if isValidId(photoId)
+        && isValidGalleryPhoto(incoming())
+        && incoming().createdAt == request.time
+        && isAdmin();
+      allow update: if isValidId(photoId)
+        && isValidGalleryPhoto(incoming())
+        && isAdmin()
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['caption', 'category', 'imageUrl', 'shareText', 'isCustom']);
+      allow delete: if isValidId(photoId) && isAdmin();
+    }
+
+    match /busBookings/{bookingId} {
+      allow get: if isValidId(bookingId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(bookingId)
+        && isValidBusBooking(incoming())
+        && incoming().createdAt == request.time
+        && !('priceSentAt' in incoming());
+      allow update: if isValidId(bookingId)
+        && isValidBusBooking(incoming())
+        && isAdmin()
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['ticketPrice', 'priceSentAt', 'updatedAt']);
+      allow delete: if isValidId(bookingId) && isAdmin();
+    }
+
+    match /customers/{customerId} {
+      allow get: if isValidId(customerId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(customerId)
+        && isValidCustomer(incoming())
+        && incoming().createdAt == request.time
+        && isAdmin();
+      allow update: if isValidId(customerId)
+        && isValidCustomer(incoming())
+        && isAdmin()
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'phone', 'age', 'seatType', 'item', 'total', 'received', 'updatedAt']);
+      allow delete: if isValidId(customerId) && isAdmin();
+    }
+
+    match /admins/{adminId} {
+      allow get: if isValidId(adminId) && isSignedIn() && request.auth.uid == adminId;
+      allow list, create, update, delete: if false;
+    }
+  }
+}

@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
+import { User } from 'firebase/auth';
 import {
   SEAT_TYPE_OPTIONS,
   buildWhatsAppLink,
   formatINR,
   getSeatTypeLabel,
+  getTodayLocalDate,
   triggerExternalLink,
 } from '../data/initialData';
 import {
@@ -45,6 +47,24 @@ function normalizePickedPhone(rawTel: string): string {
   return digits || rawTel.trim();
 }
 
+function escapeCsvCell(value: string | number): string {
+  const str = String(value ?? '');
+  if (/[",\n\r]/.test(str)) {
+    return `"${str.replace(/"/g, '""')}"`;
+  }
+  return str;
+}
+
+function toLocalDateKey(iso?: string): string {
+  if (!iso) return '';
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return '';
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
 interface OwnerDashboardViewProps {
   lang: Language;
   onToggleLang: () => void;
@@ -69,6 +89,10 @@ interface OwnerDashboardViewProps {
   bankDetails: BankDetails;
   onSaveBankDetails: (details: BankDetails) => void;
   onShowToast: (msg: string) => void;
+  googleUser: User | null;
+  isFirebaseAdmin: boolean;
+  isGoogleLoading: boolean;
+  onConnectGoogle: () => Promise<void>;
 }
 
 export function OwnerDashboardView({
@@ -92,6 +116,10 @@ export function OwnerDashboardView({
   bankDetails,
   onSaveBankDetails,
   onShowToast,
+  googleUser,
+  isFirebaseAdmin,
+  isGoogleLoading,
+  onConnectGoogle,
 }: OwnerDashboardViewProps) {
   // Live Offer Editor
   const [offerDraft, setOfferDraft] = useState(liveOffer);
@@ -122,8 +150,11 @@ export function OwnerDashboardView({
   const [isEditingBank, setIsEditingBank] = useState(false);
   const [bankDraft, setBankDraft] = useState<BankDetails>(bankDetails);
 
-  // Monthly / Annual Report Tabs
-  const [reportTab, setReportTab] = useState<'monthly' | 'annual'>('monthly');
+  // Daily / Monthly / Annual Report Tabs & Bus Booking Filter
+  const todayDate = getTodayLocalDate();
+  const [reportTab, setReportTab] = useState<'daily' | 'monthly' | 'annual'>('daily');
+  const [reportDate, setReportDate] = useState(() => getTodayLocalDate());
+  const [bookingFilter, setBookingFilter] = useState<'all' | 'daily'>('all');
 
   // Dynamic Summary Totals from live customer and booking records
   const totalReceivedSum = customers.reduce((sum, c) => sum + c.received, 0);
@@ -131,13 +162,57 @@ export function OwnerDashboardView({
     (sum, c) => sum + Math.max(0, c.total - c.received),
     0
   );
-  const chakkiSalesCount = customers.filter(
+
+  const visibleBookings =
+    bookingFilter === 'daily'
+      ? bookings.filter(
+          (b) =>
+            b.travelDate === todayDate ||
+            toLocalDateKey(b.createdAt) === todayDate
+        )
+      : bookings;
+
+  const monthPrefix = reportDate.slice(0, 7);
+  const yearPrefix = reportDate.slice(0, 4);
+
+  const reportCustomers = customers.filter((c) => {
+    const key = toLocalDateKey(c.createdAt);
+    if (reportTab === 'daily') return key === reportDate;
+    if (reportTab === 'monthly') return !key || key.startsWith(monthPrefix);
+    return !key || key.startsWith(yearPrefix);
+  });
+
+  const reportBookings = bookings.filter((b) => {
+    const createdKey = toLocalDateKey(b.createdAt);
+    if (reportTab === 'daily') {
+      return b.travelDate === reportDate || createdKey === reportDate;
+    }
+    if (reportTab === 'monthly') {
+      return (
+        b.travelDate.startsWith(monthPrefix) ||
+        createdKey.startsWith(monthPrefix)
+      );
+    }
+    return (
+      b.travelDate.startsWith(yearPrefix) || createdKey.startsWith(yearPrefix)
+    );
+  });
+
+  const summaryChakkiSales = reportCustomers.filter(
     (c) =>
       !c.seatType &&
       !c.item.toLowerCase().includes('bus') &&
       !c.item.includes('→')
   ).length;
-  const busBookedSeatsCount = bookings.reduce((sum, b) => sum + b.seats, 0);
+  const summaryBusSeats = reportBookings.reduce((sum, b) => sum + b.seats, 0);
+  const summaryCollection = reportCustomers.reduce(
+    (sum, c) => sum + c.received,
+    0
+  );
+  const summaryPending = reportCustomers.reduce(
+    (sum, c) => sum + Math.max(0, c.total - c.received),
+    0
+  );
 
   const parsedTotal = parseInt(custTotal || '0', 10) || 0;
   const parsedReceived = parseInt(custReceived || '0', 10) || 0;
@@ -352,6 +427,94 @@ export function OwnerDashboardView({
     triggerExternalLink(`https://wa.me/?text=${encodeURIComponent(msg)}`);
   };
 
+  const handleDownloadSummary = () => {
+    const periodLabel =
+      reportTab === 'daily'
+        ? `Daily (${reportDate})`
+        : reportTab === 'monthly'
+          ? `Monthly (${monthPrefix})`
+          : `Annual (${yearPrefix})`;
+    const rows: Array<Array<string | number>> = [
+      ['Sanwariya Enterprises & Travels - Business Report Summary'],
+      ['Generated Date', todayDate],
+      ['Report Period', periodLabel],
+      [],
+      ['Summary Metric', 'Value'],
+      ['Chakki Sales', `${summaryChakkiSales} Units`],
+      ['Bus Bookings', `${summaryBusSeats} Seats`],
+      ['Collection / Received (INR)', summaryCollection],
+      ['Total Pending (INR)', summaryPending],
+      [],
+      ['Customer Ledger'],
+      [
+        'Name',
+        'Mobile',
+        'Age',
+        'Seat Type',
+        'Item',
+        'Total (INR)',
+        'Received (INR)',
+        'Pending (INR)',
+      ],
+      ...(reportCustomers.length > 0
+        ? reportCustomers.map((c) => [
+            c.name,
+            c.phone || '-',
+            c.age || '-',
+            c.seatType ? getSeatTypeLabel(c.seatType) : '-',
+            c.item,
+            c.total,
+            c.received,
+            Math.max(0, c.total - c.received),
+          ])
+        : [['No customer records', '', '', '', '', 0, 0, 0]]),
+      [],
+      ['Bus Bookings'],
+      [
+        'Passenger Name',
+        'Mobile',
+        'Age',
+        'Route',
+        'Travel Date',
+        'Seats',
+        'Seat Type',
+        'Ticket Price (INR)',
+        'Status',
+      ],
+      ...(reportBookings.length > 0
+        ? reportBookings.map((b) => [
+            b.passengerName,
+            b.phone,
+            b.age || '-',
+            b.route,
+            b.travelDate,
+            b.seats,
+            getSeatTypeLabel(b.seatType),
+            b.ticketPrice,
+            b.priceSentAt ? 'Price Sent' : 'Pending',
+          ])
+        : [['No bus bookings', '', '', '', '', 0, '', 0, '']]),
+    ];
+
+    const csvContent =
+      '\uFEFF' + rows.map((row) => row.map(escapeCsvCell).join(',')).join('\r\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `sanwariya-summary-${reportTab}-${reportDate}.csv`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+
+    onShowToast(
+      lang === 'hi'
+        ? 'बिजनेस रिपोर्ट (CSV) डाउनलोड हो गई'
+        : 'Business summary downloaded'
+    );
+  };
+
   return (
     <div className="min-h-screen w-full bg-light-background flex flex-col pb-10">
       {/* OWNER HEADER */}
@@ -420,8 +583,55 @@ export function OwnerDashboardView({
       </header>
 
       <main className="w-full max-w-5xl mx-auto px-4 pt-4 grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-        {/* LEFT COLUMN: Summary, Share, Live Offer, Admin Products, Add Customer */}
+        {/* LEFT COLUMN: Google Sync Status, Summary, Share, Live Offer, Admin Products, Add Customer */}
         <div className="lg:col-span-6 flex flex-col gap-4">
+          {isFirebaseAdmin && googleUser ? (
+            <div className="w-full bg-whatsapp-container text-on-whatsapp-container rounded-[16px] px-3.5 py-2.5 flex items-center justify-between gap-2 shadow-sm">
+              <div className="flex items-center gap-2 min-w-0">
+                <span className="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">
+                  cloud_done
+                </span>
+                <div className="min-w-0">
+                  <p className="font-label text-xs font-semibold truncate">
+                    {googleUser.email}
+                  </p>
+                  <p className="font-body text-[11px] opacity-90 truncate">
+                    {lang === 'hi'
+                      ? 'Google Account जुड़ा है • Cloud Sync चालू'
+                      : 'Google Account Connected • Cloud Sync Active'}
+                  </p>
+                </div>
+              </div>
+            </div>
+          ) : (
+            <div className="w-full bg-amber-container text-on-amber-container rounded-[16px] border border-saffron-amber/30 px-3.5 py-2.5 flex items-center justify-between gap-2 shadow-sm">
+              <div className="min-w-0 flex-1">
+                <p className="font-label text-xs font-semibold">
+                  {lang === 'hi'
+                    ? 'मोबाइल नंबर से लॉगिन (Local Mode)'
+                    : 'Signed in via Mobile (Local Mode)'}
+                </p>
+                <p className="font-body text-[11px] opacity-90">
+                  {lang === 'hi'
+                    ? 'क्लाउड सिंक के लिए Google Account जोड़ें'
+                    : 'Connect Google Account to sync bookings across devices'}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={onConnectGoogle}
+                disabled={isGoogleLoading}
+                className="min-h-[36px] px-3 py-1.5 rounded-[10px] bg-crimson-red text-on-crimson-red font-label text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-70"
+              >
+                {isGoogleLoading
+                  ? '...'
+                  : lang === 'hi'
+                    ? 'Google जोड़ें'
+                    : 'Connect Google'}
+              </button>
+            </div>
+          )}
+
           {/* SUMMARY METRICS */}
           <section aria-label="Payment Summary" className="grid grid-cols-2 gap-2.5">
             <div className="bg-light-surface rounded-[20px] shadow-sm border border-light-outline-variant/40 p-3.5 flex flex-col gap-1">
@@ -866,7 +1076,7 @@ export function OwnerDashboardView({
             aria-label="Bus Bookings and Ticket Price"
             className="flex flex-col gap-3 scroll-mt-20"
           >
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-1.5">
                 <span
                   className="material-symbols-outlined text-[20px] text-crimson-red"
@@ -880,23 +1090,48 @@ export function OwnerDashboardView({
                     : 'Bus Bookings & Ticket Price'}
                 </h2>
               </div>
-              <span className="font-label text-[11px] font-semibold text-light-on-surface-variant tabular-nums">
-                {bookings.length} Bookings
-              </span>
+              <div className="flex items-center gap-1 bg-light-surface-container p-1 rounded-[10px]">
+                <button
+                  type="button"
+                  onClick={() => setBookingFilter('all')}
+                  className={`px-2.5 py-1 rounded-[8px] font-label text-[11px] font-semibold cursor-pointer transition-colors ${
+                    bookingFilter === 'all'
+                      ? 'bg-crimson-red text-on-crimson-red shadow-sm'
+                      : 'text-light-on-surface-variant'
+                  }`}
+                >
+                  All ({bookings.length})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setBookingFilter('daily')}
+                  className={`px-2.5 py-1 rounded-[8px] font-label text-[11px] font-semibold cursor-pointer transition-colors ${
+                    bookingFilter === 'daily'
+                      ? 'bg-crimson-red text-on-crimson-red shadow-sm'
+                      : 'text-light-on-surface-variant'
+                  }`}
+                >
+                  Daily
+                </button>
+              </div>
             </div>
 
             <div className="flex flex-col gap-3">
-              {bookings.length === 0 && (
+              {visibleBookings.length === 0 && (
                 <div className="bg-light-surface rounded-[20px] border border-light-outline-variant/50 p-5 text-center text-light-on-surface-variant">
                   <p className="font-body text-sm">
-                    {lang === 'hi'
-                      ? 'अभी कोई बस बुकिंग नहीं आई है।'
-                      : 'No bus bookings received yet.'}
+                    {bookingFilter === 'daily'
+                      ? lang === 'hi'
+                        ? 'आज की कोई बस बुकिंग नहीं आई है।'
+                        : 'No daily bus bookings for today yet.'
+                      : lang === 'hi'
+                        ? 'अभी कोई बस बुकिंग नहीं आई है।'
+                        : 'No bus bookings received yet.'}
                   </p>
                 </div>
               )}
 
-              {bookings.map((booking) => {
+              {visibleBookings.map((booking) => {
                 const draftValue =
                   priceDrafts[booking.id] ?? String(booking.ticketPrice);
                 const isSent = Boolean(booking.priceSentAt);
@@ -1230,9 +1465,9 @@ export function OwnerDashboardView({
             </div>
           </section>
 
-          {/* BUSINESS REPORT SUMMARY (Monthly / Annual) */}
+          {/* BUSINESS REPORT SUMMARY (Daily / Monthly / Annual) */}
           <article className="w-full bg-light-surface text-light-on-surface rounded-[20px] shadow-md border border-light-outline-variant/40 p-4 flex flex-col gap-3">
-            <header className="flex items-center justify-between gap-2">
+            <header className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="font-title text-[16px] font-bold text-light-on-surface">
                 {lang === 'hi' ? 'बिजनेस रिपोर्ट (Summary)' : 'Business Summary'}
               </h2>
@@ -1244,9 +1479,22 @@ export function OwnerDashboardView({
                 <button
                   type="button"
                   role="tab"
+                  aria-selected={reportTab === 'daily'}
+                  onClick={() => setReportTab('daily')}
+                  className={`px-2.5 py-1 rounded-[8px] font-label text-xs font-semibold transition-colors cursor-pointer ${
+                    reportTab === 'daily'
+                      ? 'bg-crimson-red text-on-crimson-red shadow-sm'
+                      : 'text-light-on-surface-variant hover:bg-light-surface-container-high'
+                  }`}
+                >
+                  Daily
+                </button>
+                <button
+                  type="button"
+                  role="tab"
                   aria-selected={reportTab === 'monthly'}
                   onClick={() => setReportTab('monthly')}
-                  className={`px-3 py-1 rounded-[8px] font-label text-xs font-semibold transition-colors cursor-pointer ${
+                  className={`px-2.5 py-1 rounded-[8px] font-label text-xs font-semibold transition-colors cursor-pointer ${
                     reportTab === 'monthly'
                       ? 'bg-crimson-red text-on-crimson-red shadow-sm'
                       : 'text-light-on-surface-variant hover:bg-light-surface-container-high'
@@ -1259,7 +1507,7 @@ export function OwnerDashboardView({
                   role="tab"
                   aria-selected={reportTab === 'annual'}
                   onClick={() => setReportTab('annual')}
-                  className={`px-3 py-1 rounded-[8px] font-label text-xs font-semibold transition-colors cursor-pointer ${
+                  className={`px-2.5 py-1 rounded-[8px] font-label text-xs font-semibold transition-colors cursor-pointer ${
                     reportTab === 'annual'
                       ? 'bg-crimson-red text-on-crimson-red shadow-sm'
                       : 'text-light-on-surface-variant hover:bg-light-surface-container-high'
@@ -1270,61 +1518,65 @@ export function OwnerDashboardView({
               </div>
             </header>
 
-            {reportTab === 'monthly' ? (
-              <div className="grid grid-cols-3 gap-2 text-center bg-light-surface-container-low rounded-[16px] p-3">
-                <div>
-                  <span className="font-label text-[11px] text-light-on-surface-variant block">
-                    Chakki Sales
-                  </span>
-                  <span className="font-title text-sm font-bold text-light-on-surface tabular-nums">
-                    {chakkiSalesCount} Units
-                  </span>
-                </div>
-                <div>
-                  <span className="font-label text-[11px] text-light-on-surface-variant block">
-                    Bus Bookings
-                  </span>
-                  <span className="font-title text-sm font-bold text-crimson-red tabular-nums">
-                    {busBookedSeatsCount} Seats
-                  </span>
-                </div>
-                <div>
-                  <span className="font-label text-[11px] text-light-on-surface-variant block">
-                    Collection
-                  </span>
-                  <span className="font-title text-sm font-bold text-whatsapp tabular-nums">
-                    {formatINR(totalReceivedSum)}
-                  </span>
-                </div>
-              </div>
-            ) : (
-              <div className="grid grid-cols-3 gap-2 text-center bg-light-surface-container-low rounded-[16px] p-3">
-                <div>
-                  <span className="font-label text-[11px] text-light-on-surface-variant block">
-                    Chakki Sales
-                  </span>
-                  <span className="font-title text-sm font-bold text-light-on-surface tabular-nums">
-                    {chakkiSalesCount} Units
-                  </span>
-                </div>
-                <div>
-                  <span className="font-label text-[11px] text-light-on-surface-variant block">
-                    Bus Bookings
-                  </span>
-                  <span className="font-title text-sm font-bold text-crimson-red tabular-nums">
-                    {busBookedSeatsCount} Seats
-                  </span>
-                </div>
-                <div>
-                  <span className="font-label text-[11px] text-light-on-surface-variant block">
-                    Total Turnover
-                  </span>
-                  <span className="font-title text-sm font-bold text-whatsapp tabular-nums">
-                    {formatINR(totalReceivedSum)}
-                  </span>
-                </div>
+            {reportTab === 'daily' && (
+              <div className="flex items-center justify-between gap-2 bg-light-surface-container-low rounded-[12px] px-3 py-2">
+                <label
+                  htmlFor="daily-report-date"
+                  className="font-label text-xs font-semibold text-light-on-surface-variant"
+                >
+                  {lang === 'hi' ? 'दैनिक तारीख (Daily Bus Date):' : 'Daily Report Date:'}
+                </label>
+                <input
+                  id="daily-report-date"
+                  type="date"
+                  value={reportDate}
+                  onChange={(e) => setReportDate(e.target.value || todayDate)}
+                  className="px-2.5 py-1 rounded-[8px] bg-white border border-light-outline-variant font-mono text-xs font-bold text-light-on-surface tabular-nums"
+                />
               </div>
             )}
+
+            <div className="grid grid-cols-3 gap-2 text-center bg-light-surface-container-low rounded-[16px] p-3">
+              <div>
+                <span className="font-label text-[11px] text-light-on-surface-variant block">
+                  Chakki Sales
+                </span>
+                <span className="font-title text-sm font-bold text-light-on-surface tabular-nums">
+                  {summaryChakkiSales} Units
+                </span>
+              </div>
+              <div>
+                <span className="font-label text-[11px] text-light-on-surface-variant block">
+                  {reportTab === 'daily' ? 'Daily Bus' : 'Bus Bookings'}
+                </span>
+                <span className="font-title text-sm font-bold text-crimson-red tabular-nums">
+                  {summaryBusSeats} Seats
+                </span>
+              </div>
+              <div>
+                <span className="font-label text-[11px] text-light-on-surface-variant block">
+                  {reportTab === 'annual' ? 'Total Turnover' : 'Collection'}
+                </span>
+                <span className="font-title text-sm font-bold text-whatsapp tabular-nums">
+                  {formatINR(summaryCollection)}
+                </span>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={handleDownloadSummary}
+              className="min-h-[42px] w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-[12px] bg-crimson-red text-on-crimson-red shadow-sm hover:opacity-95 transition-opacity cursor-pointer"
+            >
+              <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                download
+              </span>
+              <span className="font-label text-xs font-semibold text-on-crimson-red">
+                {lang === 'hi'
+                  ? 'Summary डाउनलोड करें (Excel / CSV)'
+                  : 'Download Summary (Excel / CSV)'}
+              </span>
+            </button>
           </article>
 
           {/* BANK DETAILS & UPI QR */}

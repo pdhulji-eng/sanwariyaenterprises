@@ -283,6 +283,14 @@ export function getDefaultFareForRoute(routeValue: string): number {
   return parseInt(digits || '0', 10) || 0;
 }
 
+export function getTodayLocalDate(): string {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const d = String(now.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
 export const INITIAL_BOOKINGS: BusBooking[] = [];
 
 export const INITIAL_CUSTOMERS: CustomerEntry[] = [];

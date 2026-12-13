@@ -10,6 +10,7 @@ import {
   buildWhatsAppLink,
   getDefaultFareForRoute,
   getSeatTypeLabel,
+  getTodayLocalDate,
   triggerExternalLink,
 } from '../data/initialData';
 import {
@@ -63,7 +64,7 @@ export function HomeView({
 
   // Bus Inquiry Form state
   const [busRoute, setBusRoute] = useState(BUS_ROUTES[0].routeValue);
-  const [busDate, setBusDate] = useState('2026-12-14');
+  const [busDate, setBusDate] = useState(() => getTodayLocalDate());
   const [busSeats, setBusSeats] = useState('1');
   const [busSeatType, setBusSeatType] = useState<SeatType>('lower');
   const [passengerName, setPassengerName] = useState('');

@@ -7,6 +7,7 @@ import {
   buildWhatsAppLink,
   getDefaultFareForRoute,
   getSeatTypeLabel,
+  getTodayLocalDate,
   triggerExternalLink,
 } from '../data/initialData';
 import { BusBooking, Language, SeatType } from '../types';
@@ -34,7 +35,7 @@ export function BusTimetableView({
 }: BusTimetableViewProps) {
   const [selectedCity, setSelectedCity] = useState('all');
   const [busRoute, setBusRoute] = useState(BUS_ROUTES[0].routeValue);
-  const [busDate, setBusDate] = useState('2026-12-14');
+  const [busDate, setBusDate] = useState(() => getTodayLocalDate());
   const [busSeats, setBusSeats] = useState('1');
   const [busSeatType, setBusSeatType] = useState<SeatType>('lower');
   const [passengerName, setPassengerName] = useState('');

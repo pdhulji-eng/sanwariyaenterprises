@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { User } from 'firebase/auth';
 import { OWNER_PHONE, buildWhatsAppLink } from '../data/initialData';
 import { Language } from '../types';
 
@@ -7,6 +8,12 @@ interface OwnerLoginViewProps {
   onToggleLang: () => void;
   onBackHome: () => void;
   onLoginSuccess: (remember: boolean) => void;
+  onGoogleSignIn: () => Promise<void>;
+  onGoogleSignOut: () => Promise<void>;
+  googleUser: User | null;
+  isFirebaseAdmin: boolean;
+  isGoogleLoading: boolean;
+  googleAuthError: string | null;
 }
 
 export function OwnerLoginView({
@@ -14,6 +21,12 @@ export function OwnerLoginView({
   onToggleLang,
   onBackHome,
   onLoginSuccess,
+  onGoogleSignIn,
+  onGoogleSignOut,
+  googleUser,
+  isFirebaseAdmin,
+  isGoogleLoading,
+  googleAuthError,
 }: OwnerLoginViewProps) {
   const [mobile, setMobile] = useState(OWNER_PHONE);
   const [pin, setPin] = useState('');
@@ -27,7 +40,7 @@ export function OwnerLoginView({
     setIsLoggingIn(true);
     window.setTimeout(() => {
       onLoginSuccess(remember);
-    }, 450);
+    }, 350);
   };
 
   return (
@@ -99,15 +112,98 @@ export function OwnerLoginView({
             </span>
             <h2 className="font-title text-[17px] font-bold text-light-on-surface mt-1">
               {lang === 'hi'
-                ? 'अपने बिजनेस अकाउंट में लॉगिन करें'
-                : 'Sign in to Manage Business'}
+                ? 'Google या मोबाइल नंबर से लॉगिन करें'
+                : 'Sign in with Google or Mobile Number'}
             </h2>
             <p className="font-body text-xs font-medium text-light-on-surface-variant">
               {lang === 'hi'
-                ? 'लाइव ऑफर, आटा चक्की रेट व बस बुकिंग अपडेट करने के लिए लॉगिन करें।'
-                : 'Update live notices, product rates, and daily bus seat inquiries.'}
+                ? 'सभी डिवाइस पर बुकिंग, ग्राहक खाता व ऑफर सिंक करने के लिए Google से जुड़ें।'
+                : 'Connect your Google account for cloud sync across devices, or sign in locally with mobile number.'}
             </p>
           </header>
+
+          {/* GOOGLE SIGN-IN SECTION */}
+          <div className="flex flex-col gap-2.5">
+            {googleUser && !isFirebaseAdmin ? (
+              <div className="rounded-[14px] bg-crimson-container text-on-crimson-container p-3 flex flex-col gap-2 text-xs">
+                <p className="font-body font-medium">
+                  {lang === 'hi'
+                    ? `साइन-इन ईमेल: ${googleUser.email || 'Unknown'}`
+                    : `Signed in as: ${googleUser.email || 'Unknown'}`}
+                </p>
+                {googleAuthError && <p className="font-body">{googleAuthError}</p>}
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={onGoogleSignIn}
+                    disabled={isGoogleLoading}
+                    className="flex-1 min-h-[38px] px-3 py-1.5 rounded-[10px] bg-crimson-red text-on-crimson-red font-label text-xs font-semibold cursor-pointer"
+                  >
+                    {lang === 'hi' ? 'दूसरा Google चुनें' : 'Switch Google Account'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={onGoogleSignOut}
+                    className="min-h-[38px] px-3 py-1.5 rounded-[10px] bg-white text-light-on-surface border border-light-outline-variant font-label text-xs font-semibold cursor-pointer"
+                  >
+                    {lang === 'hi' ? 'लॉगआउट' : 'Sign Out'}
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={onGoogleSignIn}
+                disabled={isGoogleLoading}
+                className="min-h-[48px] w-full inline-flex items-center justify-center gap-2.5 px-4 py-2.5 rounded-[12px] bg-white text-light-on-surface border border-light-outline-variant shadow-sm hover:bg-light-surface-container-low transition-colors cursor-pointer disabled:opacity-70"
+              >
+                <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    fill="#4285F4"
+                    d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"
+                  />
+                  <path
+                    fill="#34A853"
+                    d="M12 24c3.3 0 6.08-1.09 8.1-2.96l-3.88-3.05c-1.1.74-2.51 1.18-4.22 1.18-3.25 0-6-2.19-6.98-5.14H1.01v3.14C3.02 21.17 7.19 24 12 24Z"
+                  />
+                  <path
+                    fill="#FBBC05"
+                    d="M5.02 14.03c-.25-.74-.39-1.54-.39-2.36 0-.82.14-1.62.39-2.36V6.17H1.01C.37 7.45 0 8.89 0 10.67c0 1.78.37 3.22 1.01 4.5l4.01-3.14Z"
+                  />
+                  <path
+                    fill="#EA4335"
+                    d="M12 4.75c1.8 0 3.41.62 4.68 1.84l3.51-3.51C18.07 1.19 15.3 0 12 0 7.19 0 3.02 2.83 1.01 6.17l4.01 3.14C6 6.94 8.75 4.75 12 4.75Z"
+                  />
+                </svg>
+                <span className="font-label text-sm font-semibold text-light-on-surface">
+                  {isGoogleLoading
+                    ? lang === 'hi'
+                      ? 'Google से जुड़ रहा है...'
+                      : 'Connecting Google...'
+                    : lang === 'hi'
+                      ? 'Google Account से लॉगिन करें'
+                      : 'Continue with Google'}
+                </span>
+              </button>
+            )}
+
+            {googleAuthError && !(googleUser && !isFirebaseAdmin) && (
+              <p
+                role="status"
+                className="rounded-[12px] bg-crimson-container text-on-crimson-container px-3 py-2 font-body text-xs font-medium"
+              >
+                {googleAuthError}
+              </p>
+            )}
+          </div>
+
+          <div className="relative flex items-center py-1">
+            <div className="flex-1 border-t border-light-outline-variant/60" />
+            <span className="px-3 font-label text-[11px] font-semibold text-light-on-surface-variant">
+              {lang === 'hi' ? 'या मोबाइल नंबर से' : 'OR MOBILE LOGIN'}
+            </span>
+            <div className="flex-1 border-t border-light-outline-variant/60" />
+          </div>
 
           <form onSubmit={handleSubmit} className="flex flex-col gap-3">
             {/* Owner Mobile Number */}
@@ -213,7 +309,7 @@ export function OwnerLoginView({
               </div>
             )}
 
-            {/* Primary Login Button */}
+            {/* Primary Mobile Login Button */}
             <button
               type="submit"
               disabled={isLoggingIn}
@@ -224,8 +320,8 @@ export function OwnerLoginView({
               </span>
               <span className="font-label text-sm font-bold text-on-crimson-red">
                 {lang === 'hi'
-                  ? 'लॉगिन करें / Sign In'
-                  : 'Sign In to Owner Panel'}
+                  ? 'मोबाइल नंबर से लॉगिन करें'
+                  : 'Sign In with Mobile'}
               </span>
             </button>
           </form>
