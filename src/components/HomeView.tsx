@@ -16,6 +16,7 @@ import {
   Language,
   ProductItem,
 } from '../types';
+import { PWAInstallButton } from './PWAInstallButton';
 import { ResilientImage } from './ResilientImage';
 import { StickyBottomBar } from './StickyBottomBar';
 
@@ -139,12 +140,12 @@ export function HomeView({
     <div className="min-h-screen w-full bg-light-background flex flex-col pb-28">
       {/* 1. TOP HEADER & LIVE NOTICE */}
       <header className="sticky top-0 z-30 bg-crimson-red bg-gradient-to-r from-crimson-red to-light-secondary text-on-crimson-red shadow-md">
-        <div className="w-full max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+        <div className="w-full max-w-5xl mx-auto px-3 sm:px-4 py-3 flex items-center justify-between gap-2 sm:gap-4">
           <div className="min-w-0 flex-1">
-            <h1 className="font-headline text-[18px] leading-[24px] tracking-[-0.1px] font-bold text-on-crimson-red text-balance truncate">
+            <h1 className="font-headline text-[16px] sm:text-[18px] leading-[22px] sm:leading-[24px] tracking-[-0.1px] font-bold text-on-crimson-red text-balance truncate">
               {lang === 'hi' ? 'साँवरिया ग्रुप (Sanwariya Group)' : 'Sanwariya Group'}
             </h1>
-            <p className="font-body text-[12px] leading-[17px] font-medium text-on-crimson-red/95 flex items-center gap-1 mt-0.5 truncate">
+            <p className="font-body text-[11px] sm:text-[12px] leading-[16px] sm:leading-[17px] font-medium text-on-crimson-red/95 flex items-center gap-1 mt-0.5 truncate">
               <span className="material-symbols-outlined text-[14px] shrink-0" aria-hidden="true">
                 location_on
               </span>
@@ -178,14 +179,14 @@ export function HomeView({
             </button>
           </nav>
 
-          <div className="flex items-center gap-1.5 shrink-0">
+          <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
             <button
               type="button"
               onClick={onToggleLang}
               aria-label="Toggle Hindi and English language"
-              className="min-h-[36px] px-2.5 py-1 rounded-full bg-light-surface text-crimson-red shadow-sm hover:bg-crimson-container transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
+              className="min-h-[32px] sm:min-h-[36px] px-2 sm:px-2.5 py-1 rounded-full bg-light-surface text-crimson-red shadow-sm hover:bg-crimson-container transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <span className="font-label text-xs font-semibold text-crimson-red">
+              <span className="font-label text-[11px] sm:text-xs font-semibold text-crimson-red">
                 {lang === 'hi' ? 'हिंदी / EN' : 'EN / हिंदी'}
               </span>
             </button>
@@ -194,9 +195,9 @@ export function HomeView({
               type="button"
               onClick={handleShareApp}
               aria-label="Share Sanwariya Group App"
-              className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface/20 text-on-crimson-red hover:bg-light-surface/30 transition-colors duration-150 cursor-pointer"
+              className="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-light-surface/20 text-on-crimson-red hover:bg-light-surface/30 transition-colors duration-150 cursor-pointer"
             >
-              <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
+              <span className="material-symbols-outlined text-[18px] sm:text-[20px]" aria-hidden="true">
                 share
               </span>
             </button>
@@ -204,12 +205,15 @@ export function HomeView({
             <button
               type="button"
               onClick={() => onNavigate('owner-login')}
-              aria-label="Owner Login"
-              title={lang === 'hi' ? 'ओनर लॉगिन' : 'Owner Login'}
-              className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface/20 text-on-crimson-red hover:bg-light-surface/30 transition-colors duration-150 cursor-pointer"
+              aria-label="Admin Login"
+              title={lang === 'hi' ? 'एडमिन लॉगिन' : 'Admin Login'}
+              className="min-h-[32px] sm:min-h-[34px] inline-flex items-center justify-center gap-1 px-2 sm:px-2.5 py-1 rounded-full bg-light-surface/20 text-on-crimson-red hover:bg-light-surface/30 transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
-                account_circle
+              <span className="material-symbols-outlined text-[14px] sm:text-[15px]" aria-hidden="true">
+                admin_panel_settings
+              </span>
+              <span className="font-label text-[11px] font-semibold">
+                Admin Login
               </span>
             </button>
           </div>
@@ -284,6 +288,8 @@ export function HomeView({
             </div>
           </div>
         </section>
+
+        <PWAInstallButton lang={lang} variant="banner" />
 
         {/* 3. 2-TAB NAVIGATION SWITCHER */}
         <section aria-label="Business Divisions" className="flex flex-col gap-4">

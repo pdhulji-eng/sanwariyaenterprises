@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { BusTimetableView } from './components/BusTimetableView';
 import { HomeView } from './components/HomeView';
+import { OfflineIndicator } from './components/OfflineIndicator';
 import { OwnerDashboardView } from './components/OwnerDashboardView';
 import { OwnerLoginView } from './components/OwnerLoginView';
 import { PhotoGalleryView } from './components/PhotoGalleryView';
@@ -302,6 +303,8 @@ export default function App() {
           {toastMsg}
         </div>
       )}
+
+      <OfflineIndicator lang={lang} />
     </div>
   );
 }
