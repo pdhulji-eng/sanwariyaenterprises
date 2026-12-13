@@ -158,6 +158,14 @@ export default function App() {
     });
   };
 
+  const handleDeleteCustomer = (customerId: string) => {
+    setCustomers((prev) => {
+      const next = prev.filter((c) => c.id !== customerId);
+      writeStorage('sanwariya_customers', next);
+      return next;
+    });
+  };
+
   const handleAddPhoto = (photo: Omit<GalleryPhoto, 'id'>) => {
     const newPhoto: GalleryPhoto = {
       ...photo,
@@ -261,6 +269,7 @@ export default function App() {
           customers={customers}
           onAddCustomer={handleAddCustomer}
           onRecordPayment={handleRecordPayment}
+          onDeleteCustomer={handleDeleteCustomer}
           bankDetails={bankDetails}
           onSaveBankDetails={handleSaveBankDetails}
           onShowToast={setToastMsg}

@@ -30,6 +30,7 @@ interface OwnerDashboardViewProps {
   customers: CustomerEntry[];
   onAddCustomer: (entry: Omit<CustomerEntry, 'id'>) => void;
   onRecordPayment: (customerId: string, amount: number) => void;
+  onDeleteCustomer: (customerId: string) => void;
   bankDetails: BankDetails;
   onSaveBankDetails: (details: BankDetails) => void;
   onShowToast: (msg: string) => void;
@@ -48,6 +49,7 @@ export function OwnerDashboardView({
   customers,
   onAddCustomer,
   onRecordPayment,
+  onDeleteCustomer,
   bankDetails,
   onSaveBankDetails,
   onShowToast,
@@ -141,11 +143,11 @@ export function OwnerDashboardView({
 
   const handleAddCustomerSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!custName.trim() || !custPhone.trim() || !custItem.trim()) return;
+    if (!custName.trim()) return;
     onAddCustomer({
       name: custName.trim(),
       phone: custPhone.trim(),
-      item: custItem.trim(),
+      item: custItem.trim() || 'General Khata',
       total: parsedTotal,
       received: parsedReceived,
     });
@@ -524,12 +526,11 @@ export function OwnerDashboardView({
               <div className="grid grid-cols-2 gap-2.5">
                 <label className="w-full flex flex-col gap-1">
                   <span className="font-label text-xs font-semibold text-light-on-surface">
-                    {lang === 'hi' ? 'मोबाइल (WhatsApp)' : 'WhatsApp Mobile'}
+                    {lang === 'hi' ? 'मोबाइल (Optional)' : 'Mobile (Optional)'}
                   </span>
                   <input
                     type="tel"
                     inputMode="numeric"
-                    required
                     value={custPhone}
                     onChange={(e) => setCustPhone(e.target.value)}
                     placeholder="98290XXXXX"
@@ -539,11 +540,10 @@ export function OwnerDashboardView({
 
                 <label className="w-full flex flex-col gap-1">
                   <span className="font-label text-xs font-semibold text-light-on-surface">
-                    {lang === 'hi' ? 'प्रोडक्ट / बस' : 'Item / Service'}
+                    {lang === 'hi' ? 'प्रोडक्ट / बस (Optional)' : 'Item (Optional)'}
                   </span>
                   <input
                     type="text"
-                    required
                     value={custItem}
                     onChange={(e) => setCustItem(e.target.value)}
                     placeholder="7 kg आटा चक्की"
@@ -560,7 +560,6 @@ export function OwnerDashboardView({
                   <input
                     type="number"
                     min="0"
-                    required
                     value={custTotal}
                     onChange={(e) => setCustTotal(e.target.value)}
                     placeholder="16500"
@@ -577,7 +576,6 @@ export function OwnerDashboardView({
                   <input
                     type="number"
                     min="0"
-                    required
                     value={custReceived}
                     onChange={(e) => setCustReceived(e.target.value)}
                     placeholder="12000"
@@ -630,6 +628,16 @@ export function OwnerDashboardView({
             </div>
 
             <div className="flex flex-col gap-3">
+              {customers.length === 0 && (
+                <div className="bg-light-surface rounded-[20px] border border-light-outline-variant/50 p-6 text-center text-light-on-surface-variant">
+                  <p className="font-body text-sm">
+                    {lang === 'hi'
+                      ? 'कोई ग्राहक रिकॉर्ड नहीं है। ऊपर से नया ग्राहक जोड़ें।'
+                      : 'No customer entries yet. Add a customer using the form.'}
+                  </p>
+                </div>
+              )}
+
               {customers.map((customer) => {
                 const pending = Math.max(0, customer.total - customer.received);
                 const isPaid = pending === 0;
@@ -644,25 +652,50 @@ export function OwnerDashboardView({
                     className="w-full bg-light-surface text-light-on-surface rounded-[20px] shadow-sm border border-light-outline-variant/50 p-4 flex flex-col gap-3"
                   >
                     <div className="flex items-start justify-between gap-2">
-                      <div>
+                      <div className="min-w-0 flex-1">
                         <h3 className="font-title text-[15px] font-bold text-light-on-surface">
                           {customer.name}
                         </h3>
                         <p className="font-body text-xs font-medium text-light-on-surface-variant">
-                          {customer.item} • {customer.phone}
+                          {customer.phone
+                            ? `${customer.item} • ${customer.phone}`
+                            : customer.item}
                         </p>
                       </div>
-                      <span
-                        className={`px-2.5 py-1 rounded-full shrink-0 ${
-                          isPaid
-                            ? 'bg-whatsapp-container text-on-whatsapp-container'
-                            : 'bg-crimson-container text-on-crimson-container'
-                        }`}
-                      >
-                        <span className="font-label text-[11px] font-semibold">
-                          {isPaid ? 'Paid' : 'Pending'}
+                      <div className="flex items-center gap-1.5 shrink-0">
+                        <span
+                          className={`px-2.5 py-1 rounded-full ${
+                            isPaid
+                              ? 'bg-whatsapp-container text-on-whatsapp-container'
+                              : 'bg-crimson-container text-on-crimson-container'
+                          }`}
+                        >
+                          <span className="font-label text-[11px] font-semibold">
+                            {isPaid ? 'Paid' : 'Pending'}
+                          </span>
                         </span>
-                      </span>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            onDeleteCustomer(customer.id);
+                            onShowToast(
+                              lang === 'hi'
+                                ? `${customer.name} को हटाया गया`
+                                : `Deleted ${customer.name}`
+                            );
+                          }}
+                          aria-label={`Delete ${customer.name}`}
+                          title={lang === 'hi' ? 'ग्राहक हटाएं' : 'Delete Customer'}
+                          className="w-8 h-8 inline-flex items-center justify-center rounded-[10px] bg-crimson-container text-on-crimson-container hover:opacity-85 transition-opacity cursor-pointer"
+                        >
+                          <span
+                            className="material-symbols-outlined text-[18px]"
+                            aria-hidden="true"
+                          >
+                            delete
+                          </span>
+                        </button>
+                      </div>
                     </div>
 
                     <div className="grid grid-cols-3 gap-1.5 bg-light-surface-container-low rounded-[16px] p-2.5 text-center">
@@ -725,24 +758,32 @@ export function OwnerDashboardView({
                     )}
 
                     <div className="flex items-center gap-2">
-                      <a
-                        href={waUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex-1 min-h-[42px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-[12px] bg-whatsapp text-on-whatsapp shadow-sm hover:opacity-95 transition-opacity duration-150"
-                      >
-                        <span
-                          className="material-symbols-outlined text-[18px]"
-                          aria-hidden="true"
+                      {customer.phone ? (
+                        <a
+                          href={waUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex-1 min-h-[42px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-[12px] bg-whatsapp text-on-whatsapp shadow-sm hover:opacity-95 transition-opacity duration-150"
                         >
-                          notifications_active
+                          <span
+                            className="material-symbols-outlined text-[18px]"
+                            aria-hidden="true"
+                          >
+                            notifications_active
+                          </span>
+                          <span className="font-label text-xs font-semibold text-on-whatsapp">
+                            {isPaid
+                              ? 'Send Receipt on WhatsApp'
+                              : 'Send Notification on WhatsApp'}
+                          </span>
+                        </a>
+                      ) : (
+                        <span className="flex-1 text-xs font-body text-light-on-surface-variant">
+                          {lang === 'hi'
+                            ? 'WhatsApp नंबर दर्ज नहीं है'
+                            : 'No mobile number added'}
                         </span>
-                        <span className="font-label text-xs font-semibold text-on-whatsapp">
-                          {isPaid
-                            ? 'Send Receipt on WhatsApp'
-                            : 'Send Notification on WhatsApp'}
-                        </span>
-                      </a>
+                      )}
                       {!isPaid && (
                         <button
                           type="button"
