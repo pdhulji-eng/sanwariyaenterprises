@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sanwariya-enterprises-v3';
+const CACHE_NAME = 'sanwariya-enterprises-v4';
 const APP_SHELL_ASSETS = [
   '/',
   '/index.html',

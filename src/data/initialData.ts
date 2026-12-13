@@ -283,49 +283,9 @@ export function getDefaultFareForRoute(routeValue: string): number {
   return parseInt(digits || '0', 10) || 0;
 }
 
-export const INITIAL_BOOKINGS: BusBooking[] = [
-  {
-    id: 'booking-1',
-    route: 'Sagwara to Mumbai',
-    travelDate: '2026-12-15',
-    seats: 2,
-    seatType: 'lower',
-    passengerName: 'राजेश पाटीदार',
-    phone: '9829045678',
-    age: '32',
-    ticketPrice: 2200,
-    createdAt: '2026-12-13T08:30:00.000Z',
-  },
-];
+export const INITIAL_BOOKINGS: BusBooking[] = [];
 
-export const INITIAL_CUSTOMERS: CustomerEntry[] = [
-  {
-    id: 'cust-1',
-    name: 'महेश शर्मा (नयागांव)',
-    phone: '9829012345',
-    item: '7 kg Talky आटा चक्की (Croma+)',
-    total: 16500,
-    received: 11500,
-  },
-  {
-    id: 'cust-2',
-    name: 'कमलेश पाटीदार (आसपुर)',
-    phone: '9414056789',
-    item: '2 HP स्टेनलेस स्टील चक्की',
-    total: 24200,
-    received: 18000,
-  },
-  {
-    id: 'cust-3',
-    name: 'अशोक जैन (सागवाड़ा)',
-    phone: '9928111222',
-    age: '41',
-    seatType: 'upper',
-    item: 'Sagwara → Mumbai (2 Seats)',
-    total: 13000,
-    received: 13000,
-  },
-];
+export const INITIAL_CUSTOMERS: CustomerEntry[] = [];
 
 export const UPI_QR_IMAGE_URL =
   'https://lh3.googleusercontent.com/aida/ALJJyrDTkW1kov7my03QwAYaQPOZUV6ukPXFewEp7zRjfxz7QW23TCPTQM8RGZqo1-CPhHRSCf83vzcb1A738wOfaJE9FsR_mN_TjMv5sW4VzKLBbGToZlHYINXZTUXRlAgGVMRIfaYnaTSMuMybjLLE8TVDnHaXkucdyNYWy7uNwDEZWkNFcIpunG8Vpl-mWSf15Y0t9VdpncqUXmDUL2N6uvYuYAh7bLRef0G4WufnrDF1hmZb5oQ';

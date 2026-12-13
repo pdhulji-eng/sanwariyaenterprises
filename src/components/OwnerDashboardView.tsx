@@ -125,12 +125,19 @@ export function OwnerDashboardView({
   // Monthly / Annual Report Tabs
   const [reportTab, setReportTab] = useState<'monthly' | 'annual'>('monthly');
 
-  // Dynamic Summary Totals (base 42,500 received & 11,200 pending from initial 3 customers)
+  // Dynamic Summary Totals from live customer and booking records
   const totalReceivedSum = customers.reduce((sum, c) => sum + c.received, 0);
   const totalPendingSum = customers.reduce(
     (sum, c) => sum + Math.max(0, c.total - c.received),
     0
   );
+  const chakkiSalesCount = customers.filter(
+    (c) =>
+      !c.seatType &&
+      !c.item.toLowerCase().includes('bus') &&
+      !c.item.includes('→')
+  ).length;
+  const busBookedSeatsCount = bookings.reduce((sum, b) => sum + b.seats, 0);
 
   const parsedTotal = parseInt(custTotal || '0', 10) || 0;
   const parsedReceived = parseInt(custReceived || '0', 10) || 0;
@@ -1270,7 +1277,7 @@ export function OwnerDashboardView({
                     Chakki Sales
                   </span>
                   <span className="font-title text-sm font-bold text-light-on-surface tabular-nums">
-                    18 Units
+                    {chakkiSalesCount} Units
                   </span>
                 </div>
                 <div>
@@ -1278,7 +1285,7 @@ export function OwnerDashboardView({
                     Bus Bookings
                   </span>
                   <span className="font-title text-sm font-bold text-crimson-red tabular-nums">
-                    142 Seats
+                    {busBookedSeatsCount} Seats
                   </span>
                 </div>
                 <div>
@@ -1297,7 +1304,7 @@ export function OwnerDashboardView({
                     Chakki Sales
                   </span>
                   <span className="font-title text-sm font-bold text-light-on-surface tabular-nums">
-                    214 Units
+                    {chakkiSalesCount} Units
                   </span>
                 </div>
                 <div>
@@ -1305,7 +1312,7 @@ export function OwnerDashboardView({
                     Bus Bookings
                   </span>
                   <span className="font-title text-sm font-bold text-crimson-red tabular-nums">
-                    1,680 Seats
+                    {busBookedSeatsCount} Seats
                   </span>
                 </div>
                 <div>
@@ -1313,7 +1320,7 @@ export function OwnerDashboardView({
                     Total Turnover
                   </span>
                   <span className="font-title text-sm font-bold text-whatsapp tabular-nums">
-                    ₹28,40,000
+                    {formatINR(totalReceivedSum)}
                   </span>
                 </div>
               </div>
