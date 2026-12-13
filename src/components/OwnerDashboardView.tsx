@@ -14,6 +14,33 @@ import {
 } from '../types';
 import { ResilientImage } from './ResilientImage';
 
+interface ContactSelectResult {
+  name?: string[];
+  tel?: string[];
+}
+
+interface ContactsManagerLike {
+  select: (
+    properties: Array<'name' | 'tel'>,
+    options?: { multiple?: boolean }
+  ) => Promise<ContactSelectResult[]>;
+}
+
+interface NavigatorWithContacts extends Navigator {
+  contacts?: ContactsManagerLike;
+}
+
+function normalizePickedPhone(rawTel: string): string {
+  const digits = rawTel.replace(/\D/g, '');
+  if (digits.length === 12 && digits.startsWith('91')) {
+    return digits.slice(2);
+  }
+  if (digits.length === 11 && digits.startsWith('0')) {
+    return digits.slice(1);
+  }
+  return digits || rawTel.trim();
+}
+
 interface OwnerDashboardViewProps {
   lang: Language;
   onToggleLang: () => void;
@@ -68,6 +95,7 @@ export function OwnerDashboardView({
   const [custItem, setCustItem] = useState('');
   const [custTotal, setCustTotal] = useState('');
   const [custReceived, setCustReceived] = useState('');
+  const [contactPickerMsg, setContactPickerMsg] = useState<string | null>(null);
 
   // Inline Receive Payment state
   const [payingCustomerId, setPayingCustomerId] = useState<string | null>(null);
@@ -141,6 +169,56 @@ export function OwnerDashboardView({
     setEditingProdTitle('');
   };
 
+  const handlePickContact = async () => {
+    const unsupportedMsg =
+      'Aapke browser me contact picker supported nahi hai, manually number likhe';
+    const nav = navigator as NavigatorWithContacts;
+    const isSupported =
+      'contacts' in navigator &&
+      Boolean(nav.contacts && typeof nav.contacts.select === 'function');
+
+    if (!isSupported || !nav.contacts) {
+      setContactPickerMsg(unsupportedMsg);
+      onShowToast(unsupportedMsg);
+      return;
+    }
+
+    try {
+      setContactPickerMsg(null);
+      const contacts = await nav.contacts.select(['name', 'tel']);
+      if (!contacts || contacts.length === 0) {
+        return;
+      }
+
+      const selected = contacts[0];
+      const pickedName = selected.name?.find((n) => n.trim().length > 0)?.trim() || '';
+      const rawTel = selected.tel?.find((t) => t.trim().length > 0)?.trim() || '';
+      const pickedPhone = rawTel ? normalizePickedPhone(rawTel) : '';
+
+      if (pickedName) {
+        setCustName(pickedName);
+      }
+      if (pickedPhone) {
+        setCustPhone(pickedPhone);
+      }
+
+      if (pickedName || pickedPhone) {
+        onShowToast(
+          lang === 'hi'
+            ? 'कॉन्टैक्ट से नाम व नंबर भरा गया'
+            : 'Contact details auto-filled'
+        );
+      }
+    } catch (error) {
+      const errName = error instanceof DOMException ? error.name : '';
+      if (errName === 'AbortError') {
+        return;
+      }
+      setContactPickerMsg(unsupportedMsg);
+      onShowToast(unsupportedMsg);
+    }
+  };
+
   const handleAddCustomerSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!custName.trim()) return;
@@ -156,6 +234,7 @@ export function OwnerDashboardView({
     setCustItem('');
     setCustTotal('');
     setCustReceived('');
+    setContactPickerMsg(null);
     onShowToast(lang === 'hi' ? 'ग्राहक खाता सेव हुआ' : 'Customer ledger entry saved');
   };
 
@@ -523,34 +602,59 @@ export function OwnerDashboardView({
                 />
               </label>
 
-              <div className="grid grid-cols-2 gap-2.5">
-                <label className="w-full flex flex-col gap-1">
-                  <span className="font-label text-xs font-semibold text-light-on-surface">
-                    {lang === 'hi' ? 'मोबाइल (Optional)' : 'Mobile (Optional)'}
-                  </span>
+              <div className="w-full flex flex-col gap-1">
+                <label
+                  htmlFor="add-customer-mobile"
+                  className="font-label text-xs font-semibold text-light-on-surface"
+                >
+                  {lang === 'hi' ? 'मोबाइल नंबर (Optional)' : 'Mobile Number (Optional)'}
+                </label>
+                <div className="flex items-stretch gap-2">
                   <input
+                    id="add-customer-mobile"
                     type="tel"
                     inputMode="numeric"
                     value={custPhone}
-                    onChange={(e) => setCustPhone(e.target.value)}
+                    onChange={(e) => {
+                      setCustPhone(e.target.value);
+                      if (contactPickerMsg) setContactPickerMsg(null);
+                    }}
                     placeholder="98290XXXXX"
-                    className="w-full px-2.5 py-2 rounded-[12px] bg-light-surface text-light-on-surface border border-light-outline-variant focus:border-crimson-red focus:ring-1 focus:ring-crimson-red font-mono text-[13px] font-bold tabular-nums placeholder:text-light-outline"
+                    className="flex-1 min-w-0 px-3 py-2 rounded-[12px] bg-light-surface text-light-on-surface border border-light-outline-variant focus:border-crimson-red focus:ring-1 focus:ring-crimson-red font-mono text-[13px] font-bold tabular-nums placeholder:text-light-outline"
                   />
-                </label>
-
-                <label className="w-full flex flex-col gap-1">
-                  <span className="font-label text-xs font-semibold text-light-on-surface">
-                    {lang === 'hi' ? 'प्रोडक्ट / बस (Optional)' : 'Item (Optional)'}
-                  </span>
-                  <input
-                    type="text"
-                    value={custItem}
-                    onChange={(e) => setCustItem(e.target.value)}
-                    placeholder="7 kg आटा चक्की"
-                    className="w-full px-2.5 py-2 rounded-[12px] bg-light-surface text-light-on-surface border border-light-outline-variant focus:border-crimson-red focus:ring-1 focus:ring-crimson-red font-body text-sm placeholder:text-light-outline"
-                  />
-                </label>
+                  <button
+                    type="button"
+                    onClick={handlePickContact}
+                    className="min-h-[42px] px-3 py-2 rounded-[12px] bg-amber-container text-on-amber-container border border-saffron-amber/40 hover:opacity-95 transition-opacity inline-flex items-center justify-center gap-1.5 font-label text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+                      contacts
+                    </span>
+                    <span>Contact se Chune</span>
+                  </button>
+                </div>
+                {contactPickerMsg && (
+                  <p
+                    role="status"
+                    className="mt-1 rounded-[10px] bg-crimson-container px-2.5 py-1.5 font-body text-xs font-medium text-on-crimson-container"
+                  >
+                    {contactPickerMsg}
+                  </p>
+                )}
               </div>
+
+              <label className="w-full flex flex-col gap-1">
+                <span className="font-label text-xs font-semibold text-light-on-surface">
+                  {lang === 'hi' ? 'प्रोडक्ट / बस (Optional)' : 'Item (Optional)'}
+                </span>
+                <input
+                  type="text"
+                  value={custItem}
+                  onChange={(e) => setCustItem(e.target.value)}
+                  placeholder="7 kg आटा चक्की"
+                  className="w-full px-3 py-2 rounded-[12px] bg-light-surface text-light-on-surface border border-light-outline-variant focus:border-crimson-red focus:ring-1 focus:ring-crimson-red font-body text-sm placeholder:text-light-outline"
+                />
+              </label>
 
               <div className="grid grid-cols-2 gap-2.5">
                 <label className="w-full flex flex-col gap-1">
