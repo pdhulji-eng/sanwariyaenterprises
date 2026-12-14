@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
 import {
   User,
+  getRedirectResult,
   onAuthStateChanged,
   signInWithPopup,
+  signInWithRedirect,
   signOut,
 } from 'firebase/auth';
 import {
@@ -141,29 +143,76 @@ export default function App() {
     readStorage<BankDetails>('sanwariya_bank_details', INITIAL_BANK_DETAILS)
   );
 
+  const [catalogPhotos, setCatalogPhotos] = useState<Record<string, string>>(() =>
+    readStorage<Record<string, string>>('sanwariya_catalog_photos', {})
+  );
+
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 
   useEffect(() => {
     document.documentElement.lang = lang;
   }, [lang]);
 
-  // Monitor Firebase Auth state
+  // Monitor Firebase Auth state and handle mobile redirect result
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, async (user) => {
-      setFirebaseUser(user);
-      if (user) {
-        const adminOk = await checkIsAdminUser(user);
-        setIsFirebaseAdmin(adminOk);
-        if (adminOk) {
-          setIsOwnerLoggedIn(true);
-          setGoogleAuthError(null);
+    let mounted = true;
+    const finishAdminCheck = async (user: User, fromSignInAction: boolean) => {
+      const adminOk = await checkIsAdminUser(user);
+      if (!mounted) return;
+      if (adminOk) {
+        setIsFirebaseAdmin(true);
+        setIsOwnerLoggedIn(true);
+        writeStorage('sanwariya_owner_session', true);
+        setGoogleAuthError(null);
+        if (fromSignInAction) {
+          setView('owner-dashboard');
+          window.scrollTo({ top: 0 });
+          setToastMsg(
+            lang === 'hi'
+              ? 'Google अकाउंट से सफलतापूर्वक जुड़ गया'
+              : 'Connected with Google Account'
+          );
         }
       } else {
         setIsFirebaseAdmin(false);
+        if (fromSignInAction) {
+          const msg =
+            lang === 'hi'
+              ? `यह Google अकाउंट (${user.email}) Admin के रूप में अधिकृत नहीं है। कृपया ${ADMIN_EMAIL} से लॉगिन करें या मोबाइल नंबर से लॉगिन करें।`
+              : `Google account (${user.email}) is not authorized as Admin. Please sign in with ${ADMIN_EMAIL} or use Mobile Login.`;
+          setGoogleAuthError(msg);
+          setToastMsg(msg);
+        }
       }
-      setAuthReady(true);
+    };
+
+    getRedirectResult(auth)
+      .then(async (cred) => {
+        if (!mounted || !cred?.user) return;
+        setFirebaseUser(cred.user);
+        await finishAdminCheck(cred.user, true);
+      })
+      .catch(() => {
+        // Ignore stale redirect errors; normal auth listener continues
+      });
+
+    const unsubscribe = onAuthStateChanged(auth, async (user) => {
+      if (!mounted) return;
+      setFirebaseUser(user);
+      if (user) {
+        await finishAdminCheck(user, false);
+      } else {
+        setIsFirebaseAdmin(false);
+      }
+      if (mounted) {
+        setAuthReady(true);
+      }
     });
-    return unsubscribe;
+
+    return () => {
+      mounted = false;
+      unsubscribe();
+    };
   }, []);
 
   // Load public storefront config, product overrides, and gallery photos once on boot
@@ -389,16 +438,29 @@ export default function App() {
   const handleGoogleSignIn = async () => {
     setIsGoogleLoading(true);
     setGoogleAuthError(null);
+    const isInIframe = window.self !== window.top;
+    const isStandalonePwa =
+      window.matchMedia('(display-mode: standalone)').matches ||
+      (window.navigator as unknown as { standalone?: boolean }).standalone ===
+        true;
+
     try {
+      // Standalone mobile PWAs block popups; use redirect directly when top-level
+      if (!isInIframe && isStandalonePwa) {
+        await signInWithRedirect(auth, googleProvider);
+        return;
+      }
+
       const cred = await signInWithPopup(auth, googleProvider);
       const adminOk = await checkIsAdminUser(cred.user);
       if (!adminOk) {
         setIsFirebaseAdmin(false);
-        setGoogleAuthError(
+        const msg =
           lang === 'hi'
             ? `यह Google अकाउंट (${cred.user.email}) Admin के रूप में अधिकृत नहीं है। कृपया ${ADMIN_EMAIL} से लॉगिन करें या नीचे मोबाइल नंबर से लॉगिन करें।`
-            : `Google account (${cred.user.email}) is not authorized as Admin. Please sign in with ${ADMIN_EMAIL} or use Mobile Login below.`
-        );
+            : `Google account (${cred.user.email}) is not authorized as Admin. Please sign in with ${ADMIN_EMAIL} or use Mobile Login below.`;
+        setGoogleAuthError(msg);
+        setToastMsg(msg);
         return;
       }
       setIsFirebaseAdmin(true);
@@ -416,17 +478,35 @@ export default function App() {
         err && typeof err === 'object' && 'code' in err
           ? String((err as { code: unknown }).code)
           : '';
+
+      // On mobile browsers (outside iframe), fall back to redirect if popup is blocked or unsupported
+      if (
+        !isInIframe &&
+        (code === 'auth/popup-blocked' ||
+          code === 'auth/operation-not-supported-in-this-environment' ||
+          code === 'auth/cancelled-popup-request')
+      ) {
+        try {
+          await signInWithRedirect(auth, googleProvider);
+          return;
+        } catch {
+          // Fall through to user-facing message
+        }
+      }
+
       if (
         code === 'auth/popup-closed-by-user' ||
         code === 'auth/cancelled-popup-request'
       ) {
         return;
       }
-      setGoogleAuthError(
+
+      const msg =
         lang === 'hi'
-          ? 'Google लॉगिन पूरा नहीं हो सका। कृपया पुनः प्रयास करें या मोबाइल नंबर से लॉगिन करें।'
-          : 'Google Sign-In could not complete. Please retry or use Mobile Login.'
-      );
+          ? 'Google लॉगिन पूरा नहीं हो सका। कृपया मोबाइल ब्राउज़र (Chrome) में खोलकर प्रयास करें या मोबाइल नंबर से लॉगिन करें।'
+          : 'Google Sign-In could not complete. Please retry in mobile Chrome or use Mobile Login.';
+      setGoogleAuthError(msg);
+      setToastMsg(msg);
     } finally {
       setIsGoogleLoading(false);
     }
@@ -754,6 +834,28 @@ export default function App() {
     }
   };
 
+  const handleUpdateCatalogPhoto = (itemId: string, imageUrl: string) => {
+    const next = {
+      ...catalogPhotos,
+      [itemId]: imageUrl,
+    };
+    setCatalogPhotos(next);
+    writeStorage('sanwariya_catalog_photos', next);
+    setToastMsg(
+      lang === 'hi' ? 'कैटलॉग फोटो अपडेट हो गया' : 'Catalog photo updated'
+    );
+  };
+
+  const handleRemoveCatalogPhoto = (itemId: string) => {
+    const next = { ...catalogPhotos };
+    delete next[itemId];
+    setCatalogPhotos(next);
+    writeStorage('sanwariya_catalog_photos', next);
+    setToastMsg(
+      lang === 'hi' ? 'कैटलॉग फोटो हटाया गया' : 'Catalog photo removed'
+    );
+  };
+
   const handleLoginSuccess = (remember: boolean) => {
     setIsOwnerLoggedIn(true);
     if (remember) {
@@ -786,6 +888,10 @@ export default function App() {
           liveOffer={liveOffer}
           products={INITIAL_PRODUCTS}
           adminProducts={adminProducts}
+          catalogPhotos={catalogPhotos}
+          isOwnerLoggedIn={isOwnerLoggedIn}
+          onUpdateCatalogPhoto={handleUpdateCatalogPhoto}
+          onRemoveCatalogPhoto={handleRemoveCatalogPhoto}
           onCreateBooking={handleCreateBooking}
           onNavigate={navigateTo}
           onShowToast={setToastMsg}
@@ -852,6 +958,7 @@ export default function App() {
           googleUser={firebaseUser}
           isFirebaseAdmin={isFirebaseAdmin}
           isGoogleLoading={isGoogleLoading}
+          googleAuthError={googleAuthError}
           onConnectGoogle={handleGoogleSignIn}
         />
       )}

@@ -92,6 +92,7 @@ interface OwnerDashboardViewProps {
   googleUser: User | null;
   isFirebaseAdmin: boolean;
   isGoogleLoading: boolean;
+  googleAuthError?: string | null;
   onConnectGoogle: () => Promise<void>;
 }
 
@@ -119,6 +120,7 @@ export function OwnerDashboardView({
   googleUser,
   isFirebaseAdmin,
   isGoogleLoading,
+  googleAuthError,
   onConnectGoogle,
 }: OwnerDashboardViewProps) {
   // Live Offer Editor
@@ -604,31 +606,38 @@ export function OwnerDashboardView({
               </div>
             </div>
           ) : (
-            <div className="w-full bg-amber-container text-on-amber-container rounded-[16px] border border-saffron-amber/30 px-3.5 py-2.5 flex items-center justify-between gap-2 shadow-sm">
-              <div className="min-w-0 flex-1">
-                <p className="font-label text-xs font-semibold">
-                  {lang === 'hi'
-                    ? 'मोबाइल नंबर से लॉगिन (Local Mode)'
-                    : 'Signed in via Mobile (Local Mode)'}
-                </p>
-                <p className="font-body text-[11px] opacity-90">
-                  {lang === 'hi'
-                    ? 'क्लाउड सिंक के लिए Google Account जोड़ें'
-                    : 'Connect Google Account to sync bookings across devices'}
-                </p>
+            <div className="w-full bg-amber-container text-on-amber-container rounded-[16px] border border-saffron-amber/30 px-3.5 py-2.5 flex flex-col gap-2 shadow-sm">
+              <div className="flex items-center justify-between gap-2">
+                <div className="min-w-0 flex-1">
+                  <p className="font-label text-xs font-semibold">
+                    {lang === 'hi'
+                      ? 'मोबाइल नंबर से लॉगिन (Local Mode)'
+                      : 'Signed in via Mobile (Local Mode)'}
+                  </p>
+                  <p className="font-body text-[11px] opacity-90">
+                    {lang === 'hi'
+                      ? 'क्लाउड सिंक के लिए Google Account जोड़ें'
+                      : 'Connect Google Account to sync bookings across devices'}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={onConnectGoogle}
+                  disabled={isGoogleLoading}
+                  className="min-h-[36px] px-3 py-1.5 rounded-[10px] bg-crimson-red text-on-crimson-red font-label text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-70"
+                >
+                  {isGoogleLoading
+                    ? '...'
+                    : lang === 'hi'
+                      ? 'Google जोड़ें'
+                      : 'Connect Google'}
+                </button>
               </div>
-              <button
-                type="button"
-                onClick={onConnectGoogle}
-                disabled={isGoogleLoading}
-                className="min-h-[36px] px-3 py-1.5 rounded-[10px] bg-crimson-red text-on-crimson-red font-label text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-70"
-              >
-                {isGoogleLoading
-                  ? '...'
-                  : lang === 'hi'
-                    ? 'Google जोड़ें'
-                    : 'Connect Google'}
-              </button>
+              {googleAuthError && (
+                <p className="font-body text-[11px] font-medium text-crimson-red">
+                  {googleAuthError}
+                </p>
+              )}
             </div>
           )}
 

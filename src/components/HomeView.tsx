@@ -4,6 +4,7 @@ import {
   DEFAULT_LIVE_OFFER_EN,
   DEFAULT_LIVE_OFFER_HI,
   HERO_SLIDES,
+  INITIAL_CATALOG_ITEMS,
   OWNER_PHONE,
   SEAT_TYPE_OPTIONS,
   TRAVELS_BANNER_IMAGE,
@@ -22,6 +23,7 @@ import {
   ProductItem,
   SeatType,
 } from '../types';
+import { DigitalCatalogSection } from './DigitalCatalogSection';
 import { PWAInstallButton } from './PWAInstallButton';
 import { ResilientImage } from './ResilientImage';
 import { StickyBottomBar } from './StickyBottomBar';
@@ -34,6 +36,10 @@ interface HomeViewProps {
   liveOffer: string;
   products: ProductItem[];
   adminProducts: AdminProductsState;
+  catalogPhotos: Record<string, string>;
+  isOwnerLoggedIn: boolean;
+  onUpdateCatalogPhoto: (itemId: string, imageUrl: string) => void;
+  onRemoveCatalogPhoto: (itemId: string) => void;
   onCreateBooking: (
     booking: Omit<BusBooking, 'id' | 'createdAt'>
   ) => BusBooking;
@@ -49,6 +55,10 @@ export function HomeView({
   liveOffer,
   products,
   adminProducts,
+  catalogPhotos,
+  isOwnerLoggedIn,
+  onUpdateCatalogPhoto,
+  onRemoveCatalogPhoto,
   onCreateBooking,
   onNavigate,
   onShowToast,
@@ -835,6 +845,16 @@ export function HomeView({
             </div>
           )}
         </section>
+
+        {/* 6. DIGITAL BUSINESS CATALOG SECTION */}
+        <DigitalCatalogSection
+          lang={lang}
+          items={INITIAL_CATALOG_ITEMS}
+          customPhotos={catalogPhotos}
+          isOwnerLoggedIn={isOwnerLoggedIn}
+          onUpdatePhoto={onUpdateCatalogPhoto}
+          onRemovePhoto={onRemoveCatalogPhoto}
+        />
       </main>
 
       {/* 6. STICKY BOTTOM ACTION BAR */}

@@ -110,3 +110,23 @@ export interface BankDetails {
   upiId: string;
   qrImageUrl: string;
 }
+
+export type CatalogCategory =
+  | 'all'
+  | 'flour_mills'
+  | 'electronics'
+  | 'travels';
+
+export interface CatalogItem {
+  id: string;
+  category: Exclude<CatalogCategory, 'all'>;
+  titleHi: string;
+  titleEn: string;
+  summaryHi: string;
+  summaryEn: string;
+  imageUrl: string;
+  placeholderLabelHi: string;
+  placeholderLabelEn: string;
+  whatsappQuery: string;
+}
+

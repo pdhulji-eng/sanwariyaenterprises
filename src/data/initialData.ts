@@ -2,6 +2,8 @@ import {
   BankDetails,
   BusBooking,
   BusRoute,
+  CatalogCategory,
+  CatalogItem,
   CustomerEntry,
   GalleryPhoto,
   ProductItem,
@@ -359,6 +361,154 @@ export const INITIAL_BANK_DETAILS: BankDetails = {
   upiId: 'sanwariyagroup@okaxis',
   qrImageUrl: UPI_QR_IMAGE_URL,
 };
+
+export const CATALOG_FILTERS: Array<{
+  id: CatalogCategory;
+  label: string;
+}> = [
+  { id: 'all', label: 'सभी (All)' },
+  { id: 'flour_mills', label: 'आटा चक्की (Flour Mills)' },
+  { id: 'electronics', label: 'इलेक्ट्रॉनिक्स (Electronics)' },
+  { id: 'travels', label: 'साँवरिया ट्रैवल्स (Bus Booking)' },
+];
+
+export const INITIAL_CATALOG_ITEMS: CatalogItem[] = [
+  {
+    id: 'cat-chakki-7kg',
+    category: 'flour_mills',
+    titleHi: 'साँवरिया 7 kg Talky आटा चक्की (Croma+)',
+    titleEn: 'Sanwariya 7 kg Talky Flour Mill (Croma+)',
+    summaryHi:
+      'घरेलू उपयोग के लिए ऑटोमैटिक आटा चक्की, 1 HP कॉपर मोटर, 5 साल वारंटी और फ्री होम डिलीवरी।',
+    summaryEn:
+      'Automatic home flour mill with 1 HP copper motor, 5-year warranty & free village delivery.',
+    imageUrl: INITIAL_PRODUCTS[0].imageUrl,
+    placeholderLabelHi: '7 kg आटा चक्की फोटो',
+    placeholderLabelEn: '7 kg Flour Mill Photo Slot',
+    whatsappQuery:
+      'नमस्ते साँवरिया ग्रुप, मुझे "7 kg Talky आटा चक्की (Croma+)" का रेट और जानकारी चाहिए।',
+  },
+  {
+    id: 'cat-chakki-2hp',
+    category: 'flour_mills',
+    titleHi: 'साँवरिया 2 HP स्टेनलेस स्टील आटा चक्की',
+    titleEn: 'Sanwariya 2 HP Stainless Steel Flour Mill',
+    summaryHi:
+      'बड़े परिवार व डेली पिसाई के लिए हेवी स्टेनलेस स्टील बॉडी, 2 HP कॉपर मोटर व 7 जाली सेट।',
+    summaryEn:
+      'Heavy-duty stainless steel chamber with 2 HP 100% copper motor and 7 steel sieves.',
+    imageUrl: INITIAL_PRODUCTS[1].imageUrl,
+    placeholderLabelHi: '2 HP आटा चक्की फोटो',
+    placeholderLabelEn: '2 HP Steel Chakki Photo Slot',
+    whatsappQuery:
+      'नमस्ते साँवरिया ग्रुप, मुझे "2 HP स्टेनलेस स्टील आटा चक्की" का रेट और जानकारी चाहिए।',
+  },
+  {
+    id: 'cat-pulverizer',
+    category: 'flour_mills',
+    titleHi: 'साँवरिया कमर्शियल पल्वराइज़र (Pulverizer)',
+    titleEn: 'Sanwariya Commercial Pulverizer Mill',
+    summaryHi:
+      'हल्दी, मिर्च, मसाला व अनाज पिसाई की हैवी ड्यूटी कमर्शियल मशीन (3 HP / 5 HP कॉपर मोटर)।',
+    summaryEn:
+      'Commercial grain, turmeric & spice grinding machine built for high daily output.',
+    imageUrl: INITIAL_PRODUCTS[2].imageUrl,
+    placeholderLabelHi: 'पल्वराइज़र मशीन फोटो',
+    placeholderLabelEn: 'Commercial Pulverizer Photo Slot',
+    whatsappQuery:
+      'नमस्ते साँवरिया ग्रुप, मुझे "कमर्शियल पल्वराइज़र (Pulverizer)" का रेट और जानकारी चाहिए।',
+  },
+  {
+    id: 'cat-elec-fridge-tv',
+    category: 'electronics',
+    titleHi: 'डबल व सिंगल डोर फ्रिज, LED TV व अप्लायंसेज',
+    titleEn: 'Fridge, LED / LCD TV & Home Appliances',
+    summaryHi:
+      'सभी प्रमुख ब्रांड के फ्रिज, स्मार्ट LED टीवी व होम अप्लायंसेज होलसेल रेट व कंपनी वारंटी के साथ।',
+    summaryEn:
+      'All top-brand refrigerators, Smart LED/LCD TVs & appliances at wholesale rates with EMI.',
+    imageUrl: INITIAL_PRODUCTS[3].imageUrl,
+    placeholderLabelHi: 'फ्रिज व LED TV फोटो',
+    placeholderLabelEn: 'Fridge & LED TV Photo Slot',
+    whatsappQuery:
+      'नमस्ते साँवरिया ग्रुप, मुझे "फ्रिज, LED TV व होम अप्लायंसेज" का रेट और मॉडल लिस्ट चाहिए।',
+  },
+  {
+    id: 'cat-elec-inverter',
+    category: 'electronics',
+    titleHi: 'साइन-वेव इनवर्टर व ट्यूबलर बैटरी सेट',
+    titleEn: 'Sine-Wave Inverter & Tubular Battery Combo',
+    summaryHi:
+      'घर व दुकान के लिए लंबे पावर बैकअप वाला ब्रांडेड इनवर्टर-बैटरी कॉम्बो, इंस्टॉलेशन व वारंटी सहित।',
+    summaryEn:
+      'Long-backup branded inverter and heavy tubular battery setup with official warranty.',
+    imageUrl: '',
+    placeholderLabelHi: 'इनवर्टर व बैटरी फोटो',
+    placeholderLabelEn: 'Inverter & Battery Photo Slot',
+    whatsappQuery:
+      'नमस्ते साँवरिया ग्रुप, मुझे "इनवर्टर व बैटरी सेट" का रेट और जानकारी चाहिए।',
+  },
+  {
+    id: 'cat-elec-computer',
+    category: 'electronics',
+    titleHi: 'कंप्यूटर सिस्टम, प्रिंटर व ऑफिस सेटअप',
+    titleEn: 'Desktop Computer, Monitor & Office Setup',
+    summaryHi:
+      'दुकान, ई-मित्र, स्कूल व घर के उपयोग के लिए संपूर्ण कंप्यूटर सिस्टम व एक्सेसरीज़ किफायती रेट पर।',
+    summaryEn:
+      'Complete desktop computer, monitor & office accessories available at wholesale prices.',
+    imageUrl: '',
+    placeholderLabelHi: 'कंप्यूटर सेटअप फोटो',
+    placeholderLabelEn: 'Computer Setup Photo Slot',
+    whatsappQuery:
+      'नमस्ते साँवरिया ग्रुप, मुझे "कंप्यूटर सिस्टम व एक्सेसरीज़" का रेट और जानकारी चाहिए।',
+  },
+  {
+    id: 'cat-bus-mumbai',
+    category: 'travels',
+    titleHi: 'सागवाड़ा • नयागांव → मुंबई / सूरत AC स्लीपर बस',
+    titleEn: 'Sagwara • Nayagaon → Mumbai / Surat AC Sleeper',
+    summaryHi:
+      'रोज़ाना आरामदायक 2+1 AC स्लीपर बस सेवा — अपर, लोअर व कार सीट बुकिंग सुविधा उपलब्ध।',
+    summaryEn:
+      'Daily 2+1 AC Sleeper bus service with comfortable Upper, Lower & Car Seat booking.',
+    imageUrl: TRAVELS_BANNER_IMAGE,
+    placeholderLabelHi: 'मुंबई / सूरत बस फोटो',
+    placeholderLabelEn: 'Mumbai / Surat Sleeper Bus Photo Slot',
+    whatsappQuery:
+      'नमस्ते साँवरिया ट्रैवल्स, मुझे "सागवाड़ा → मुंबई / सूरत बस सीट बुकिंग" का किराया और समय जानना है।',
+  },
+  {
+    id: 'cat-bus-ahmedabad',
+    category: 'travels',
+    titleHi: 'सागवाड़ा • नयागांव → अहमदाबाद / राजकोट स्लीपर बस',
+    titleEn: 'Sagwara • Nayagaon → Ahmedabad / Rajkot Bus',
+    summaryHi:
+      'रात्रि दैनिक AC / Non-AC स्लीपर कोच — समय पर प्रस्थान और सीधी बस टिकट बुकिंग।',
+    summaryEn:
+      'Daily overnight AC / Non-AC sleeper coach with punctual departure and instant seat inquiry.',
+    imageUrl: HERO_SLIDES[1].imageUrl,
+    placeholderLabelHi: 'अहमदाबाद / राजकोट बस फोटो',
+    placeholderLabelEn: 'Ahmedabad / Rajkot Bus Photo Slot',
+    whatsappQuery:
+      'नमस्ते साँवरिया ट्रैवल्स, मुझे "सागवाड़ा → अहमदाबाद / राजकोट बस टिकट" का रेट और समय जानना है।',
+  },
+  {
+    id: 'cat-bus-indore',
+    category: 'travels',
+    titleHi: 'सागवाड़ा • नयागांव → इंदौर / जयपुर स्लीपर बस',
+    titleEn: 'Sagwara • Nayagaon → Indore / Jaipur Sleeper Bus',
+    summaryHi:
+      'इंदौर व जयपुर के लिए दैनिक स्लीपर बस सेवा — परिवार और यात्री सीट बुकिंग तुरंत उपलब्ध।',
+    summaryEn:
+      'Daily sleeper bus service to Indore & Jaipur with quick family and solo seat booking.',
+    imageUrl: '',
+    placeholderLabelHi: 'इंदौर / जयपुर बस फोटो',
+    placeholderLabelEn: 'Indore / Jaipur Bus Photo Slot',
+    whatsappQuery:
+      'नमस्ते साँवरिया ट्रैवल्स, मुझे "सागवाड़ा → इंदौर / जयपुर बस टिकट" का रेट और समय जानना है।',
+  },
+];
 
 export function buildWhatsAppLink(phone: string, text: string): string {
   const digits = phone.replace(/\D/g, '');
